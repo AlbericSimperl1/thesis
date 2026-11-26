@@ -10,7 +10,7 @@ xyzRX = [0; 0; 0.30];
 
 % rotation angles
 phi_deg = 15; % about x
-theta_deg =25; % about y
+theta_deg = 0; % about y
 
 %% 2. matrix composition and unit vectors
 phi = deg2rad(-phi_deg);
@@ -37,7 +37,7 @@ dl_tx = [-rTX * sin(t_tx) * dt_tx; rTX * cos(t_tx) * dt_tx; zeros(1, nTX)];
 
 %% 4. rx gridf
 N_grid = 101;
-grid_lim = 0.20;
+grid_lim = 0.1;
 u_vals = linspace(-grid_lim, grid_lim, N_grid);
 v_vals = linspace(-grid_lim, grid_lim, N_grid);
 [U, V] = meshgrid(u_vals, v_vals);

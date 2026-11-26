@@ -20,10 +20,10 @@
     let rest = (
       text(fill: link-color, weight: weight)[#it.body()]
         + h(1em)
-        + box(width: 1fr, fill)
+        + text(fill: link-color, box(width: 1fr, fill))
         + sym.space
         + sym.wj
-        + text(weight: weight)[ #create-page-number(it) ]
+        + text(fill: link-color, weight: weight)[ #create-page-number(it) ]
     )
     link(
       it.element.location(),
@@ -45,10 +45,7 @@
     let rest = (
       text(fill: link-color)[#it.body()]
         + h(1em)
-        + box(width: 1fr, repeat(gap: 0.5em)[.])
-        + sym.space
-        + sym.wj
-        + create-page-number(it)
+        + text(fill: link-color, box(width: 1fr, repeat(gap: 0.5em)[.]) + sym.space + sym.wj + create-page-number(it))
     )
     let location = it.element.location()
     let number = context {

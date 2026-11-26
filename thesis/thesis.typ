@@ -71,6 +71,7 @@
   list-of-figures: true,
   list-of-tables: true,
   list-of-listings: false,
+  link-color: black,
 
   abbreviations: (
     ("EM", "electromagnetic"),

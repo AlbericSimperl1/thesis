@@ -29,18 +29,23 @@ theta_deg = 0:1:89;
 theta_rad = deg2rad(theta_deg);
 
 % matrix: SE(aantal_afstanden, aantal_hoeken)
-SE_dB = zeros(length(d_vec), length(theta_deg));
+SE_dB = nan(length(d_vec), length(theta_deg));   % NaN = RX snijdt het schild
 
 % numeric approximation
 for i = 1:length(d_vec)
     z0 = d_vec(i);
-    fprintf('d = %.1f * R (z0 = %.4f m)...\n', d_ratios(i), z0);
+    fprintf('d = %.1f * R (z0 = %.4f m)...\n', d_scales(i), z0);
 
     % upperbound e^(-lambda*z0) damping
     lambda_max = 60 / z0;
 
     for j = 1:length(theta_rad)
         th = theta_rad(j);
+
+        % RX must lie entirely behind the shield (0 <= z <= t): lowest point above z = t
+        if z0 - b * sin(th) <= t
+            continue;
+        end
 
         % zone 1: free space
         flux_open = calculate_flux(a, b, z0, th, k0, k0, 1, 0, lambda_max, mu0);
@@ -51,6 +56,7 @@ for i = 1:length(d_vec)
         % SE as flux linkage ratio
         SE_dB(i, j) = 20 * log10(abs(flux_open / flux_shield));
     end
+    fprintf('   geldig tot theta = %d graden\n', theta_deg(find(~isnan(SE_dB(i, :)), 1, 'last')));
 end
 
 % plotting
@@ -110,7 +116,7 @@ function val = flux_integrand(lambda, alpha, a, b, z0, theta, k0, k_mat, mu_r, t
         tau = sqrt(lambda.^2 - k_mat^2);
         K = tau ./ (mu_r .* tau0);
 
-        num = 2 .* K .* exp(-tau0 .* (z0 - t) - tau .* t);
+        num = 4 .* K .* exp(-tau0 .* (z0 - t) - tau .* t);
         den = (K + 1).^2 - (K - 1).^2 .* exp(-2 .* tau .* t);
         F_tilde = num ./ den;
     end

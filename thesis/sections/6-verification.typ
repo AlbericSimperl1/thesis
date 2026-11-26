@@ -1,16 +1,20 @@
 = Verification against full-wave simulations <sec:verification>
-// TODO: waarom is dit nodig?
-// - analytisch model vergeleken met onafhankelijke full-wave solvers, geen metingen
-//   -> "verification", niet "validation"
-i
+
+By checking @sec:gen-special and @sec:tx-special there is an indication that the flux expressions of @sec:generalisation and @sec:tx-rotation reduce to the results found in the literature. This indication does not show that all intermediate expressions are correct. Every case fixes the pose to a special case, coaxial, parallel or coplanar, most of the terms that the generalisation adds vanish in these ideal cases.The offset terms derived in @eq:gen-flux and the angle between both loops all fall to 0. If one of these terms had an error, for example a wrong sign in the rotation matrix, the wrong order of rotations or a mix-up of the local and the global frame, all of these points would still pass unnoticed. For a generalized pose the literature offers no reference, so its correctness has to be established compared to independent, trusted software.
+
+Even more, these expressions are evaluated numerically. The flux is a double integral, it integrates over both the RX loop and the spectral variable. The integrand itself oscillates and decays exponentially. To translate the mathematics into a program, a lot of freedom occurs, such as the coordinate transformations' instance, the numerical basis of the loop and field and the limits of the spectral integral. None of these choices are visible in the analytical derivation.
+
+The reference is provided by two full-wave solvers, NEC and EMPro, both of which solve Maxwell's equations directly. They don't share the formulation or the analytical model, so the agreements found cannot be a result of a common error. 
+A perfect agreement can not be expected, since the solvers do not make all the assumptions described in @sec:gen-geometry and @sec:tx-geometry of the model. The most important difference is the RX loop itself. In the model the RX loop is only an integration path: by assumption 2 of @sec:gen-geometry it is an open circuit, and the computed flux follows only from the field of the TX loop and the shield. In a full-wave solver this RX loop is a conductor. The field of the TX loop will induce a current in it, the RX loop will produce its own field. This field adds to the flux through the RX loop, it couples weakly to the TX loop and induces additional eddy currents in the shield. None of these contributions are included in the analytical models. In addition, the solvers retains an EM wave propagating which the quasi-static model neglects. Lastly they represent the loops by a finite number of segments or mesh elements rather than as ideal circles.
+
+The error between the model and solver follows from two seperate differences in approach. Firstly, the model may have some errors of its own, which this chapter is meant to detect. Secondly, the model omits some physical effects. To keep these differences seperated, the geometry is configured to keep the omitted effects relatively small.
+
 == Implementation of the analytical model <sec:ver-matlab>
-// TODO: vertaling wiskunde -> MATLAB (geen code, enkel keuzes die de uitkomst bepalen)
-// - transformaties: p_glob = c + R (p_NEC - c), R = R_y R_x, tekenconventie hoeken
-// - |H| is rotatie-invariant -> vergelijken in elk frame mag
-// - numeriek werk: Biot-Savart (quasi-statisch), 250 segmenten
-// - normalisatie: I = 1 A
-// - code -> bijlage / repository
-i
+The analytical model is implemented in MATLAB. Only the choices that affect the result are described here.
+
+The geometric transformations are verified first without a shield, so $forall lambda : T(lambda) = 1$, and the field of the TX loop is the free-space field of a circular loop. It is computed with the quasi-static Biot--Savart law, with the loop divided into 250 straight segments.
+
+All results are normalised to a TX current of $1$ A. For NEC, the field is divided by the current that NEC computes at the feed point of the TX loop.
 == Reference solvers <sec:ver-solvers>
 i
 === NEC <sec:ver-nec>

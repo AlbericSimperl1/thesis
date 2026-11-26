@@ -24,8 +24,8 @@ where $lambda$ is the radial wavenumber, denoted $k_rho$ in @sec:spectrum (not t
 $ tau_0 = sqrt(lambda^2 - k_0^2), quad tau = sqrt(lambda^2 - k^2), quad k^2 = j omega mu sigma. $ <eq:moser-tau> @eq:moser-a is precisely the spectral decomposition of @eq:spectrum.
 
 #figure(
-  image("../images/moser-geometry.svg", width: 80%),
-  caption: [Geometry of Moser's model: a circular loop of radius $a$ carrying a current $i$ (loop 1, the source), a shield $b <= z <= c$ of thickness $t$, and the point of observation on the axis at a distance $Z = r_1 + r_2$ from the source (loop 2).],
+  image("../images/moser1988-fig1.png", width: 70%),
+  caption: [Geometry of Moser's model: a circular loop of radius $a$ carrying a current $i$ (loop 1, the source), a shield of thickness $t$ at a distance $r_1 = b$, and the point of observation on the axis at a distance $Z = r_1 + r_2$ from the source (loop 2). Reproduced from @moser1988.],
 ) <fig:moser-geometry>
 
 The shield, of thickness $t$, relative permeability $mu_r$ and conductivity $sigma$, occupies the region $b < z < c$ (@fig:moser-geometry), with $b$ the distance from the source loop to the shield and $t = c - b$. Since the eddy currents in the plate have the same azimuthal symmetry as the source, the induced potential in each of the three regions (source side, shield, observation side) has the same form as @eq:moser-a, multiplied by an unknown function of $lambda$. These functions follow from the continuity of $A_phi$ and of $(1 \/ mu) partial A_phi \/ partial z$ at $z = b$ and $z = c$. With $K = tau \/ tau_0$, the solution contains the common factor
@@ -87,8 +87,8 @@ This is a genuine discrepancy within the literature rather than a refinement of 
 Araneo and Celozzi @araneo2002 addressed the coplanar loop configuration prescribed by @ieee299 and @milstd285. Exact solutions had previously been found only for the coaxial geometry of @nsa656. Their solution accounts for the finite size of both the TX and the RX antenna, rather than using a small-dipole approximation, and is validated experimentally.
 
 #figure(
-  image("../images/araneo-geometry.svg", width: 85%),
-  caption: [Geometry of the coplanar configuration of Araneo and Celozzi: TX and RX loop of radius $R$ lie in the plane $y = 0$, perpendicular to the shield of thickness $t$, and are placed symmetrically at a distance $d$ from it. The current $I$ flows in the TX loop.],
+  image("../images/araneo2002-fig1.png", width: 75%),
+  caption: [Coaxial configuration of NSA 65-6 (left) and coplanar configuration of IEEE Std 299 (right), as compared by Araneo and Celozzi. In the coplanar case the TX and RX loop of radius $R$ lie in the plane $y = 0$, perpendicular to the shield of thickness $t$, and are placed symmetrically at a distance $d$ from it. The current $I$ flows in the TX loop. Reproduced from @araneo2002.],
 ) <fig:araneo-geometry>
 
 Since the coplanar configuration lacks the rotational symmetry of the coaxial one, the problem is formulated in Cartesian coordinates with the magnetic vector potential of the second order $bold(U)$, defined by
