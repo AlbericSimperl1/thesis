@@ -23,7 +23,12 @@ where $lambda$ is the radial wavenumber, denoted $k_rho$ in @sec:spectrum (not t
 
 $ tau_0 = sqrt(lambda^2 - k_0^2), quad tau = sqrt(lambda^2 - k^2), quad k^2 = j omega mu sigma. $ <eq:moser-tau> @eq:moser-a is precisely the spectral decomposition of @eq:spectrum.
 
-The shield, of thickness $t$, relative permeability $mu_r$ and conductivity $sigma$, occupies the region $b < z < c$, with $b$ the distance from the source loop to the shield and $t = c - b$. Since the eddy currents in the plate have the same azimuthal symmetry as the source, the induced potential in each of the three regions (source side, shield, observation side) has the same form as @eq:moser-a, multiplied by an unknown function of $lambda$. These functions follow from the continuity of $A_phi$ and of $(1 \/ mu) partial A_phi \/ partial z$ at $z = b$ and $z = c$. With $K = tau \/ tau_0$, the solution contains the common factor
+#figure(
+  image("../images/moser-geometry.svg", width: 80%),
+  caption: [Geometry of Moser's model: a circular loop of radius $a$ carrying a current $i$ (loop 1, the source), a shield $b <= z <= c$ of thickness $t$, and the point of observation on the axis at a distance $Z = r_1 + r_2$ from the source (loop 2).],
+) <fig:moser-geometry>
+
+The shield, of thickness $t$, relative permeability $mu_r$ and conductivity $sigma$, occupies the region $b < z < c$ (@fig:moser-geometry), with $b$ the distance from the source loop to the shield and $t = c - b$. Since the eddy currents in the plate have the same azimuthal symmetry as the source, the induced potential in each of the three regions (source side, shield, observation side) has the same form as @eq:moser-a, multiplied by an unknown function of $lambda$. These functions follow from the continuity of $A_phi$ and of $(1 \/ mu) partial A_phi \/ partial z$ at $z = b$ and $z = c$. With $K = tau \/ tau_0$, the solution contains the common factor
 
 $ C = [(K + mu_r)^2 - (K - mu_r)^2 e^(-2 t tau)]^(-1). $ <eq:moser-c>
 
@@ -37,7 +42,7 @@ $
   |),
 $ <eq:moser-se>
 
-with $z$ the distance between the source loop and the point of observation. The SE is thus a quotient of two Sommerfeld-type integrals over $J_1 (lambda a)$. The numerator is the field of the unshielded loop, the denominator contains the full interaction with the shield through $C$ and $tau$, and therefore both mechanisms of @sec:physics as eddy currents through $sigma$ and flux shunting through $mu_r$.
+with $z$ the distance between the source loop and the point of observation. The SE is thus a quotient of two Sommerfeld-type integrals over $J_1 (lambda a)$. The numerator is the field of the unshielded loop, the denominator contains the full interaction with the shield through $C$ and $tau$, and therefore both mechanisms of @sec:mechanisms as eddy currents through $sigma$ and flux shunting through $mu_r$.
 
 The 1967 paper did not evaluate @eq:moser-se: the denominator has no closed form solution, and a numerical evaluation was unsuccessful at the time. In the quasi-static regime the numerator does have a closed form though. For frequencies below $100$ kHz, loop radii below $5$ cm and $z < 10 a$, the product $k_0 sqrt(a^2 + z^2)$ is smaller than $10^(-3)$, and the axial field of the open case reduces to the magnetostatic result
 
@@ -80,6 +85,11 @@ This is a genuine discrepancy within the literature rather than a refinement of 
 
 == Exact treatment of the coplanar configuration
 Araneo and Celozzi @araneo2002 addressed the coplanar loop configuration prescribed by @ieee299 and @milstd285. Exact solutions had previously been found only for the coaxial geometry of @nsa656. Their solution accounts for the finite size of both the TX and the RX antenna, rather than using a small-dipole approximation, and is validated experimentally.
+
+#figure(
+  image("../images/araneo-geometry.svg", width: 85%),
+  caption: [Geometry of the coplanar configuration of Araneo and Celozzi: TX and RX loop of radius $R$ lie in the plane $y = 0$, perpendicular to the shield of thickness $t$, and are placed symmetrically at a distance $d$ from it. The current $I$ flows in the TX loop.],
+) <fig:araneo-geometry>
 
 Since the coplanar configuration lacks the rotational symmetry of the coaxial one, the problem is formulated in Cartesian coordinates with the magnetic vector potential of the second order $bold(U)$, defined by
 

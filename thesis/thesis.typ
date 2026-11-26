@@ -127,6 +127,7 @@
 }
 
 #include "sections/1-intro.typ"
-#include "sections/2-physics.typ"
 #include "sections/3-SotA.typ"
 #include "sections/4-generalisation.typ"
+#include "sections/5-tx-rotation.typ"
+#include "sections/6-verification.typ"

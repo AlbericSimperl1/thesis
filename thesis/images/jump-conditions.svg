@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="380" viewBox="0 0 460 380">
+<rect x="195" y="0" width="70" height="380" fill="#e6e6e6"/>
+<line x1="195" y1="0" x2="195" y2="380" stroke="#555" stroke-width="1"/>
+<line x1="265" y1="0" x2="265" y2="380" stroke="#555" stroke-width="1"/>
+<line x1="135" y1="295.0" x2="280" y2="295.0" stroke="#555" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="250" y1="85.0" x2="325" y2="85.0" stroke="#555" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M65,370.1 L195,295 L265,85.0 L395,9.9" fill="none" stroke="#c62828" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M110.5,343.8 L104.5,351.4 L100.9,345.2 z" fill="#c62828"/>
+<path d="M256.6,110.2 L257.2,119.9 L250.3,117.6 z" fill="#c62828"/>
+<path d="M343.0,40.0 L337.0,47.6 L333.4,41.3 z" fill="#c62828"/>
+<path d="M203.2,270.3 A26,26 0 0 1 221.0,295.0" fill="none" stroke="#000" stroke-width="1"/>
+<text x="223.0" y="261.0" fill="#000" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">θ<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">2</tspan></text>
+<path d="M296.2,67.0 A36,36 0 0 1 301.0,85.0" fill="none" stroke="#000" stroke-width="1"/>
+<text x="315.0" y="76.0" fill="#000" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">θ<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">1</tspan></text>
+<line x1="135.0" y1="329.6" x2="135.0" y2="295.0" stroke="#1f5fbf" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="255.0" y1="295.0" x2="255.0" y2="115.0" stroke="#1f5fbf" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="135.0" y1="295.0" x2="189.0" y2="295.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M195.0,295.0 L186.0,298.6 L186.0,291.4 z" fill="#1f5fbf"/>
+<line x1="195.0" y1="295.0" x2="249.0" y2="295.0" stroke="#1f5fbf" stroke-width="1.4"/>
+<path d="M255.0,295.0 L246.0,298.6 L246.0,291.4 z" fill="#1f5fbf"/>
+<line x1="135.0" y1="329.6" x2="189.8" y2="298.0" stroke="#1f5fbf" stroke-width="2.2"/>
+<path d="M195.0,295.0 L189.0,302.6 L185.4,296.4 z" fill="#1f5fbf"/>
+<line x1="195.0" y1="295.0" x2="253.1" y2="120.7" stroke="#1f5fbf" stroke-width="2.2"/>
+<path d="M255.0,115.0 L255.6,124.7 L248.7,122.4 z" fill="#1f5fbf"/>
+<text x="175.0" y="283.0" fill="#1f5fbf" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">B<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">1n</tspan></text>
+<text x="217.0" y="309.0" fill="#1f5fbf" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">B<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">2n</tspan></text>
+<text x="115.0" y="313.0" fill="#1f5fbf" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">B<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">1t</tspan></text>
+<text x="287.0" y="175.0" fill="#1f5fbf" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">B<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">2t</tspan></text>
+<text x="177.0" y="347.6" fill="#1f5fbf" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-weight="bold" font-size="17" text-anchor="middle" dominant-baseline="middle">B<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">1</tspan></text>
+<text x="209.0" y="155.0" fill="#1f5fbf" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-weight="bold" font-size="17" text-anchor="middle" dominant-baseline="middle">B<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">2</tspan></text>
+<text x="70.0" y="60.0" fill="#000" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">μ<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">0</tspan></text>
+<text x="230.0" y="30.0" fill="#000" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">μ<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">r</tspan></text>
+<text x="400.0" y="330.0" fill="#000" font-family="New Computer Modern, Libertinus Serif, serif" font-style="italic" font-size="17" text-anchor="middle" dominant-baseline="middle">μ<tspan font-style="normal" font-weight="normal" font-size="12" dy="4">0</tspan></text>
+</svg>
