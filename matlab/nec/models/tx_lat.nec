@@ -1,0 +1,13 @@
+CM  Laterale verschuiving zonder kanteling - RX loop weggelaten, NH in het lege RX-vlak
+CM  tx loop (tag 2) vlak, verschoven naar (-0.10, 0, 0): RX-centrum t.o.v. TX = (0.10, 0, 0.30)
+CE
+GA  2  36   0.15     0  360   0.001
+GM  0  0    90       0  0     0       0       0       2
+GM  0  0    0        0  0     -0.10   0       0       2
+GE  0
+GN  -1
+EK
+EX  0  2    1        0  1     0       0
+FR  0  0    0        0  10    0
+NH  0  200  200      1  -0.2  -0.2    0.29    0.002   0.002  0
+EN

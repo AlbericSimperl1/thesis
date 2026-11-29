@@ -10,7 +10,7 @@ nTX      = 250;
 c        = [0; 0; 0.30];   % RX centrum = pivot
 phi_deg  = 15;             % RX tilt om x (open_angles conventie)
 theta_deg = 0;             % RX tilt om y
-nec_file  = fullfile('nec', 'out', 'StxLrx_tilted.out');   % mini RX-lus (0.5 mm); rot.out heeft RX 0.05 m
+nec_file  = fullfile('nec', 'out', 'tx.out');   % RX-lus weggelaten (kolom rechts van compare_open_rx.m), NH op z = 0.29 m
 nec_label = 'NEC-2, 10 MHz';                                 % frequentie van nec_file
 out_png   = fullfile('..', 'thesis', 'images', 'nec-matlab-open.png');
 
@@ -33,7 +33,7 @@ fprintf('NEC: %dx%d punten, x in [%.3f, %.3f], y in [%.3f, %.3f], z = %.4f m, |I
 phi = deg2rad(-phi_deg); theta = deg2rad(-theta_deg);
 Rx = [1 0 0; 0 cos(phi) -sin(phi); 0 sin(phi) cos(phi)];
 Ry = [cos(theta) 0 sin(theta); 0 1 0; -sin(theta) 0 cos(theta)];
-R  = Ry * Rx;
+R  = Rx * Ry;                                    % inverse van GM (NEC draait eerst om X, dan om Y)
 
 P = c + R * ([X(:) Y(:) Z(:)].' - c);           % [3 x Npts] globale punten
 

@@ -103,14 +103,14 @@ the integral of an exact differential over a closed loop. Together with $bold(ka
 ) <fig:tx-component>
 
 == Spectrum of a parallel transmitting loop <sec:tx-parallel>
-As a first step, take a TX loop parallel to the shield. It is parametrised by the angle $alpha' in [0, 2 pi)$ around its centre,
+As a first step, take a TX loop parallel to the shield. It is parametrised by the angle $beta in [0, 2 pi)$ around its centre,
 
 $
-  bold(r)'(alpha') & = a (cos alpha' thin hat(bold(x)) + sin alpha' thin hat(bold(y))), \
-     d bold(r)' & = a (-sin alpha' thin hat(bold(x)) + cos alpha' thin hat(bold(y))) thin d alpha',
+  bold(p)(beta) & = a (cos beta thin hat(bold(x)) + sin beta thin hat(bold(y))), \
+     d bold(p) & = a (-sin beta thin hat(bold(x)) + cos beta thin hat(bold(y))) thin d beta,
 $
 
-so that $bold(kappa) dot bold(r)' = a (lambda_x cos alpha' + lambda_y sin alpha')$ is real. The spectrum then follows from one standard integral. For real $p$ and $q$, write $p cos alpha + q sin alpha = s cos(alpha - alpha_0)$, with $s = sqrt(p^2 + q^2)$ and $(cos alpha_0, sin alpha_0) = (p, q) \/ s$. The Jacobi--Anger expansion $e^(-j s cos beta) = sum_n (-j)^n J_n (s) e^(j n beta)$ only leaves the terms $n = plus.minus 1$ after integration against $cos beta$, and none against $sin beta$, so that with $beta = alpha - alpha_0$
+so that $bold(kappa) dot bold(p) = a (lambda_x cos beta + lambda_y sin beta)$ is real. The spectrum then follows from one standard integral. For real $p$ and $q$, write $p cos alpha + q sin alpha = s cos(alpha - alpha_0)$, with $s = sqrt(p^2 + q^2)$ and $(cos alpha_0, sin alpha_0) = (p, q) \/ s$. The Jacobi--Anger expansion $e^(-j s cos u) = sum_n (-j)^n J_n (s) e^(j n u)$ only leaves the terms $n = plus.minus 1$ after integration against $cos u$, and none against $sin u$, so that with $u = alpha - alpha_0$
 
 $
   integral_0^(2 pi) e^(-j (p cos alpha + q sin alpha)) vec(cos alpha, sin alpha) d alpha = -2 pi j J_1 (s) vec(cos alpha_0, sin alpha_0) = -2 pi j thin (J_1 (s)) / s vec(p, q).
@@ -119,7 +119,7 @@ $ <eq:tx-jacobi>
 With $p = a lambda_x$, $q = a lambda_y$ and $s = lambda a$, the spectrum of the parallel loop is
 
 $
-  bold(L)(bold(kappa)) = a integral_0^(2 pi) e^(-j a (lambda_x cos alpha' + lambda_y sin alpha')) vec(-sin alpha', cos alpha', 0) d alpha'
+  bold(L)(bold(kappa)) = a integral_0^(2 pi) e^(-j a (lambda_x cos beta + lambda_y sin beta)) vec(-sin beta, cos beta, 0) d beta
   = -2 pi j a thin (J_1 (lambda a)) / lambda thin hat(bold(z)) times bold(kappa),
 $ <eq:tx-l-par>
 
@@ -140,22 +140,22 @@ which is @eq:moser-a with $tau_0 = lambda$. The spectral representation therefor
 == Pose of the transmitting loop <sec:tx-pose>
 #figure(
   image("../images/tx-geometry.svg", width: 85%),
-  caption: [Geometry of the rotated TX loop: the TX loop in $O$ with normal $hat(bold(n))_"TX"$, and the shield $b <= z <= c$ of thickness $t$. The orientation of the loop is defined as in @fig:gen-loop-pose.],
+  caption: [Geometry of the rotated TX loop: the TX loop in $O$ with normal $hat(bold(n))_"TX"$, and the shield $b <= z <= c$ of thickness $t$. The orientation of the loop is given by $zeta$ about the $x$-axis and $gamma$ about the $y$-axis, defined as $psi$ and $theta$ in @fig:gen-loop-pose.],
 ) <fig:tx-geometry>
 
 To tilt the TX loop, a local frame is attached to it in the same way as to the RX loop in @eq:gen-affine: its centre $O$ and three orthonormal unit vectors $hat(bold(u))_"TX"$, $hat(bold(v))_"TX"$ and $hat(bold(n))_"TX" = hat(bold(u))_"TX" times hat(bold(v))_"TX"$, collected in the rotation matrix $bold(Q)_"TX" = mat(hat(bold(u))_"TX", hat(bold(v))_"TX", hat(bold(n))_"TX")$, see @fig:tx-geometry. As in @eq:gen-loop, the TX loop is
 
 $
-  bold(r)'(alpha') = a hat(bold(e))_"TX" (alpha'), quad (d bold(r)') / (d alpha') = a hat(bold(t))_"TX" (alpha'), quad alpha' in [0, 2 pi),
+  bold(p)(beta) = a hat(bold(e))_"TX" (beta), quad (d bold(p)) / (d beta) = a hat(bold(t))_"TX" (beta), quad beta in [0, 2 pi),
 $ <eq:tx-loop>
 
-with $hat(bold(e))_"TX"$ and $hat(bold(t))_"TX"$ defined as in @eq:gen-et, but in the frame of the TX loop. The current $i$ flows in the direction of increasing $alpha'$, which fixes, by the right-hand rule, the positive direction of $hat(bold(n))_"TX"$. For $bold(Q)_"TX" = bold(I)$ this is the parallel loop of @sec:tx-parallel.
+with $hat(bold(e))_"TX"$ and $hat(bold(t))_"TX"$ defined as in @eq:gen-et, but in the frame of the TX loop. The current $i$ flows in the direction of increasing $beta$, which fixes, by the right-hand rule, the positive direction of $hat(bold(n))_"TX"$. For $bold(Q)_"TX" = bold(I)$ this is the parallel loop of @sec:tx-parallel.
 
 == Flux through the receiving loop <sec:tx-flux-sec>
-On the tilted loop @eq:tx-loop, $bold(kappa) dot bold(r)' = a (kappa_u cos alpha' + kappa_v sin alpha')$, with the projections $kappa_u = bold(kappa) dot hat(bold(u))_"TX"$ and $kappa_v = bold(kappa) dot hat(bold(v))_"TX"$. Unlike for the parallel loop these are complex, since $bold(kappa)$ has an imaginary $z$-component and the loop now has a $z$-extent. @eq:tx-jacobi still applies: $J_1 (s) \/ s$ is an even entire function of $s$, and therefore an entire function of $s^2 = p^2 + q^2$. Both sides of @eq:tx-jacobi are thus entire in $p$ and $q$, and the identity holds for complex $p$ and $q$ as well. With $p = a kappa_u$ and $q = a kappa_v$,
+On the tilted loop @eq:tx-loop, $bold(kappa) dot bold(p) = a (kappa_u cos beta + kappa_v sin beta)$, with the projections $kappa_u = bold(kappa) dot hat(bold(u))_"TX"$ and $kappa_v = bold(kappa) dot hat(bold(v))_"TX"$. Unlike for the parallel loop these are complex, since $bold(kappa)$ has an imaginary $z$-component and the loop now has a $z$-extent. @eq:tx-jacobi still applies: $J_1 (s) \/ s$ is an even entire function of $s$, and therefore an entire function of $s^2 = p^2 + q^2$. Both sides of @eq:tx-jacobi are thus entire in $p$ and $q$, and the identity holds for complex $p$ and $q$ as well. With $p = a kappa_u$ and $q = a kappa_v$,
 
 $
-  bold(L)(bold(kappa)) & = a integral_0^(2 pi) e^(-j a (kappa_u cos alpha' + kappa_v sin alpha')) (-sin alpha' thin hat(bold(u))_"TX" + cos alpha' thin hat(bold(v))_"TX") d alpha' \
+  bold(L)(bold(kappa)) & = a integral_0^(2 pi) e^(-j a (kappa_u cos beta + kappa_v sin beta)) (-sin beta thin hat(bold(u))_"TX" + cos beta thin hat(bold(v))_"TX") d beta \
   & = -2 pi j a^2 (J_1 (s)) / s (kappa_u hat(bold(v))_"TX" - kappa_v hat(bold(u))_"TX")
     = -2 pi j a^2 (J_1 (s)) / s thin hat(bold(n))_"TX" times bold(kappa),
 $
@@ -207,28 +207,35 @@ $ <eq:tx-flux>
 
 The integrand has three factors. The two factors $I_1$ come from the loops: each loop only enters through its radius and the projection of $bold(s)$ on its normal. The exponential comes from the position of the RX loop relative to the TX loop. @eq:tx-flux has three further properties that matter for its use.
 
-_The geometric kernel is real._ Since $overline(bold(s)(xi)) = -bold(s)(xi + pi)$, $overline(I_1 (x)) = I_1 (overline(x))$ and $I_1$ is odd, the complex conjugate of the integrand of $G$ in $xi$ equals the integrand in $xi + pi$. Hence $G(lambda)$ is real, and $G(lambda) = 2 integral_0^pi "Re"[dots.c] d xi$. The flux without shield is in phase with $i$; any phase shift of $Phi$ is caused by $T(lambda)$ alone.
+==== The geometric kernel is real
+Since $overline(bold(s)(xi)) = -bold(s)(xi + pi)$, $overline(I_1 (x)) = I_1 (overline(x))$ and $I_1$ is odd, the complex conjugate of the integrand of $G$ in $xi$ equals the integrand in $xi + pi$. Hence $G(lambda)$ is real, and $G(lambda) = 2 integral_0^pi "Re"[dots.c] d xi$. The flux without shield is in phase with $i$; any phase shift of $Phi$ is caused by $T(lambda)$ alone.
 
-_Shield and geometry are separated._ The shield enters only through $T(lambda)$, the geometry of both loops only through $G(lambda)$. $G$ has to be computed once per pose, after which the dependence on $f$, $sigma$, $mu_r$ and $t$ follows from a single integral over $lambda$.
+==== Shield and geometry are separated
+The shield enters only through $T(lambda)$, the geometry of both loops only through $G(lambda)$. $G$ has to be computed once per pose, after which the dependence on $f$, $sigma$, $mu_r$ and $t$ follows from a single integral over $lambda$.
 
-_The source-to-shield distance does not appear._ The vertical positions enter only through $z_0$, the total distance between the loop centres. As for @eq:moser-se, $b$ only enters through the conditions of @sec:tx-validity.
+==== The source-to-shield distance does not appear
+The vertical positions enter only through $z_0$, the total distance between the loop centres. As for @eq:moser-se, $b$ only enters through the conditions of @sec:tx-validity.
 
 == Checks <sec:tx-special>
-_TX loop parallel to the shield._ For $hat(bold(n))_"TX" = hat(bold(z))$, @eq:tx-a3 reduces to @eq:gen-a3, as shown in @sec:tx-parallel. Both formulations therefore give the flux of the same field through the same loop, and @eq:tx-flux equals @eq:gen-flux for every pose of the RX loop.
+==== TX loop parallel to the shield
+For $hat(bold(n))_"TX" = hat(bold(z))$, @eq:tx-a3 reduces to @eq:gen-a3, as shown in @sec:tx-parallel. Both formulations therefore give the flux of the same field through the same loop, and @eq:tx-flux equals @eq:gen-flux for every pose of the RX loop.
 
-_Coaxial, parallel loops._ For $hat(bold(n))_"TX" = hat(bold(n))_"RX" = hat(bold(z))$ and $bold(c) = z_0 hat(bold(z))$, one has $bold(s) dot hat(bold(z)) = j$ and $bold(s) dot bold(c) = j z_0$, independent of $xi$, and $I_1 (j lambda a) I_1 (j lambda R) = -J_1 (lambda a) J_1 (lambda R)$. Then $G(lambda) = -2 pi J_1 (lambda a) J_1 (lambda R) e^(-lambda z_0)$ and
+==== Coaxial, parallel loops
+For $hat(bold(n))_"TX" = hat(bold(n))_"RX" = hat(bold(z))$ and $bold(c) = z_0 hat(bold(z))$, one has $bold(s) dot hat(bold(z)) = j$ and $bold(s) dot bold(c) = j z_0$, independent of $xi$, and $I_1 (j lambda a) I_1 (j lambda R) = -J_1 (lambda a) J_1 (lambda R)$. Then $G(lambda) = -2 pi J_1 (lambda a) J_1 (lambda R) e^(-lambda z_0)$ and
 
 $ Phi = pi mu_0 a R i integral_0^infinity T(lambda) J_1 (lambda a) J_1 (lambda R) e^(-lambda z_0) d lambda = 2 pi R A_phi^((3)) (R, z_0), $
 
 the loop-to-loop coupling of @moser2.
 
-_Coplanar loops._ For $hat(bold(n))_"TX" = hat(bold(n))_"RX" = hat(bold(x))$ and $bold(c) = z_0 hat(bold(z))$, both loops lie in the $y z$-plane, which is the configuration of @araneo2002. Then $bold(s) dot hat(bold(n))_"TX" = bold(s) dot hat(bold(n))_"RX" = cos xi$ and
+==== Coplanar loops
+For $hat(bold(n))_"TX" = hat(bold(n))_"RX" = hat(bold(x))$ and $bold(c) = z_0 hat(bold(z))$, both loops lie in the $y z$-plane, which is the configuration of @araneo2002. Then $bold(s) dot hat(bold(n))_"TX" = bold(s) dot hat(bold(n))_"RX" = cos xi$ and
 
 $ G(lambda) = e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a cos xi) thin I_1 (lambda R cos xi) d xi. $
 
 $lambda cos xi = lambda_x$ is the component of the wave vector along the normal of the TX loop, so that $I_1 (a lambda_x)$ is the Bessel factor of @eq:araneo-g0. The integrand is non-negative, so $Phi < 0$: the RX loop captures the return flux of the TX loop.
 
-_Small loops._ For $a, R -> 0$, $I_1 (x) approx x \/ 2$, and @eq:tx-flux-2d becomes
+==== Small loops
+For $a, R -> 0$, $I_1 (x) approx x \/ 2$, and @eq:tx-flux-2d becomes
 
 $
   Phi approx -(mu_0 a^2 R^2 i) / 8 integral.double_(RR^2) T(lambda) / lambda thin (bold(kappa) dot hat(bold(n))_"TX") (bold(kappa) dot hat(bold(n))_"RX") thin e^(j bold(kappa) dot bold(c)) d^2 bold(lambda)
@@ -240,33 +247,37 @@ with the $3 times 3$ tensor $bold(D)(bold(c)) = -(mu_0 a^2 R^2 i) \/ 8 integral.
 == Invariances and degrees of freedom <sec:tx-invariance>
 The rotation $bold(Q)_"TX"$ adds three parameters to the six of the RX pose. Three of the nine do not change the flux.
 
-_Rotation of either loop about its own normal._ The argument of @sec:gen-invariance applies to both loops, and @eq:tx-flux depends on $bold(Q)_"TX"$ and $bold(Q)$ only through $hat(bold(n))_"TX"$ and $hat(bold(n))_"RX"$.
+==== Rotation of either loop about its own normal
+The argument of @sec:gen-invariance applies to both loops, and @eq:tx-flux depends on $bold(Q)_"TX"$ and $bold(Q)$ only through $hat(bold(n))_"TX"$ and $hat(bold(n))_"RX"$.
 
-_Rotation of the complete configuration about $hat(bold(z))$._ The shield is invariant under this rotation, so rotating both loops together leaves $Phi$ unchanged. It no longer applies to the RX loop alone, as it did in @sec:gen-invariance.
+==== Rotation of the complete configuration about $hat(bold(z))$
+The shield is invariant under this rotation, so rotating both loops together leaves $Phi$ unchanged. It no longer applies to the RX loop alone, as it did in @sec:gen-invariance.
 
 Two further symmetries do not remove a parameter, but restrict their range.
 
-_Reversal of a normal._ Reversing the sense of traversal of a loop changes the sign of its normal. Since $I_1$ is odd, $Phi$ changes sign and $|Phi|$ is unchanged.
+==== Reversal of a normal
+Reversing the sense of traversal of a loop changes the sign of its normal. Since $I_1$ is odd, $Phi$ changes sign and $|Phi|$ is unchanged.
 
-_Reflection in the $x z$-plane._ When $hat(bold(n))_"TX"$ lies in the $x z$-plane, the substitution $xi -> -xi$ in @eq:tx-flux leaves $bold(s) dot hat(bold(n))_"TX"$ unchanged and changes the sign of the $y$-components of $hat(bold(n))_"RX"$ and $bold(c)$. Hence $Phi(y_0, psi) = Phi(-y_0, -psi)$.
+==== Reflection in the $x z$-plane
+When $hat(bold(n))_"TX"$ lies in the $x z$-plane, the substitution $xi -> -xi$ in @eq:tx-flux leaves $bold(s) dot hat(bold(n))_"TX"$ unchanged and changes the sign of the $y$-components of $hat(bold(n))_"RX"$ and $bold(c)$. Hence $Phi(y_0, psi) = Phi(-y_0, -psi)$.
 
 The position of the TX loop and the orientation of the shield add no parameters either. Since the shield is invariant under translations parallel to it, a TX loop with its centre in $bold(d) = (x_d, y_d, 0)$ and an RX loop in $bold(c)$ give the same flux as a TX loop in $O$ and an RX loop in $bold(c) - bold(d)$; a displacement along $hat(bold(z))$ changes the distance $b$ to the shield, and is accounted for by $b$. In the same way the flux does not change under a rigid motion of the complete configuration, so a TX loop parallel to the $x y$-plane combined with a shield rotated over $bold(Q)_s$ about $O$ is equivalent to a shield parallel to the $x y$-plane combined with a TX loop with $bold(Q)_"TX" = bold(Q)_s^T$ and an RX loop with $bold(c) -> bold(Q)_s^T bold(c)$ and $bold(Q) -> bold(Q)_s^T bold(Q)$.
 
 The flux is thus a function of six parameters: the two angles that fix $hat(bold(n))_"TX"$, the centre $(x_0, y_0, z_0)$ of the RX loop and the two angles that fix $hat(bold(n))_"RX"$. Using the rotation about $hat(bold(z))$, $hat(bold(n))_"TX"$ may be placed in the $x z$-plane, and using the reflection, $y_0 >= 0$. For $hat(bold(n))_"TX" = hat(bold(z))$ the TX loop is axisymmetric again, the rotation about $hat(bold(z))$ acts on the RX loop alone, and the four parameters of @sec:gen-invariance are recovered.
 
 == Orientation of the TX loop <sec:tx-orientation>
-With $hat(bold(n))_"TX"$ in the $x z$-plane, the TX loop is oriented by a single rotation over $theta_"TX"$ about the $y$-axis, $bold(Q)_"TX" = bold(R)_y (theta_"TX")$ with $bold(R)_y$ from @eq:gen-q-euler. Its columns are the axes of the TX loop,
+With $hat(bold(n))_"TX"$ in the $x z$-plane, the TX loop is oriented by a single rotation over $gamma$ about the $y$-axis, $bold(Q)_"TX" = bold(R)_y (gamma)$ with $bold(R)_y$ from @eq:gen-q-euler. Its columns are the axes of the TX loop,
 
 $
-  hat(bold(u))_"TX" = vec(cos theta_"TX", 0, -sin theta_"TX"), quad
+  hat(bold(u))_"TX" = vec(cos gamma, 0, -sin gamma), quad
   hat(bold(v))_"TX" = vec(0, 1, 0), quad
-  hat(bold(n))_"TX" = vec(sin theta_"TX", 0, cos theta_"TX").
+  hat(bold(n))_"TX" = vec(sin gamma, 0, cos gamma).
 $
 
-A rotation over $pi$ about $hat(bold(z))$ maps $theta_"TX"$ to $-theta_"TX"$, and a reversal of the normal maps it to $theta_"TX" + pi$, so that $0 <= theta_"TX" <= pi \/ 2$ may be assumed. With $hat(bold(n))_"RX"$ from @eq:gen-n-euler and $bold(c) = (x_0, y_0, z_0)$, the three projections in @eq:tx-flux are
+A rotation over $pi$ about $hat(bold(z))$ maps $gamma$ to $-gamma$, and a reversal of the normal maps it to $gamma + pi$, so that $0 <= gamma <= pi \/ 2$ may be assumed. With $hat(bold(n))_"RX"$ from @eq:gen-n-euler and $bold(c) = (x_0, y_0, z_0)$, the three projections in @eq:tx-flux are
 
 $
-  bold(s) dot hat(bold(n))_"TX" & = sin theta_"TX" cos xi + j cos theta_"TX", \
+  bold(s) dot hat(bold(n))_"TX" & = sin gamma cos xi + j cos gamma, \
   bold(s) dot hat(bold(n))_"RX" & = sin theta cos psi cos xi - sin psi sin xi + j cos theta cos psi, \
   bold(s) dot bold(c) & = x_0 cos xi + y_0 sin xi + j z_0,
 $ <eq:tx-proj>
@@ -274,20 +285,20 @@ $ <eq:tx-proj>
 and substituting them in @eq:tx-flux gives the kernel in terms of the three angles,
 
 $
-  G(lambda) = & e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a (sin theta_"TX" cos xi + j cos theta_"TX")) \
+  G(lambda) = & e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a (sin gamma cos xi + j cos gamma)) \
   & I_1 (lambda R (sin theta cos psi cos xi - sin psi sin xi + j cos theta cos psi)) thin e^(j lambda (x_0 cos xi + y_0 sin xi)) d xi.
 $ <eq:tx-flux-euler>
 
-For $theta_"TX" = 0$ the first factor is $I_1 (j lambda a) = j J_1 (lambda a)$, independent of $xi$, and @eq:tx-flux-euler is the kernel of a TX loop parallel to the shield.
+For $gamma = 0$ the first factor is $I_1 (j lambda a) = j J_1 (lambda a)$, independent of $xi$, and @eq:tx-flux-euler is the kernel of a TX loop parallel to the shield.
 
 == Range of validity <sec:tx-validity>
-Assumptions 3 and 5 constrain the pose of both loops. By the argument of @sec:gen-validity, the highest point of the TX loop lies at $z = a sqrt(1 - n_(z,"TX")^2) = a sin theta_"TX"$. Writing $cos beta = hat(bold(n))_"RX" dot hat(bold(z)) = cos psi cos theta$ for the tilt of the RX loop, its lowest point lies at $z_0 - R sin beta$. Both assumptions hold if and only if
+Assumptions 3 and 5 constrain the pose of both loops. By the argument of @sec:gen-validity, the highest point of the TX loop lies at $z = a sqrt(1 - n_(z,"TX")^2) = a sin gamma$. Likewise, the lowest point of the RX loop lies at $z_0 - R sqrt(1 - n_(z,"RX")^2)$, with $n_(z,"RX") = cos psi cos theta$. Both assumptions hold if and only if
 
-$ a sin theta_"TX" < b quad "and" quad z_0 - R sin beta > c. $ <eq:tx-validity>
+$ a sin gamma < b quad "and" quad z_0 - R sqrt(1 - n_(z,"RX")^2) > c. $ <eq:tx-validity>
 
-These conditions also guarantee the convergence of @eq:tx-flux. From $I_1 (x) = 1 / pi integral_0^pi e^(x cos u) cos u thin d u$ it follows that $|I_1 (x)| <= e^(|"Re" x|)$. By @eq:tx-proj, $|"Re"(lambda a thin bold(s) dot hat(bold(n))_"TX")| <= lambda a sin theta_"TX"$ and $|"Re"(lambda R thin bold(s) dot hat(bold(n))_"RX")| <= lambda R sin beta$, while $|e^(j lambda thin bold(s) dot bold(c))| = e^(-lambda z_0)$. The integrand of $G$ is therefore bounded by
+These conditions also guarantee the convergence of @eq:tx-flux. From $I_1 (x) = 1 / pi integral_0^pi e^(x cos u) cos u thin d u$ it follows that $|I_1 (x)| <= e^(|"Re" x|)$. By @eq:tx-proj, $|"Re"(lambda a thin bold(s) dot hat(bold(n))_"TX")| <= lambda a sin gamma$ and $|"Re"(lambda R thin bold(s) dot hat(bold(n))_"RX")| <= lambda R sqrt(1 - n_(z,"RX")^2)$, while $|e^(j lambda thin bold(s) dot bold(c))| = e^(-lambda z_0)$. The integrand of $G$ is therefore bounded by
 
-$ e^(-lambda (z_0 - R sin beta - a sin theta_"TX")), $
+$ e^(-lambda (z_0 - R sqrt(1 - n_(z,"RX")^2) - a sin gamma)), $
 
 which decays exponentially by @eq:tx-validity, since $c > b$. $T(lambda)$ is bounded, so @eq:tx-flux converges absolutely. The same condition, every point of the RX loop above every point of the TX loop, is the one under which @eq:tx-weyl was applied.
 
@@ -295,12 +306,12 @@ which decays exponentially by @eq:tx-validity, since $c > b$. $T(lambda)$ is bou
 The SE is defined as in @eq:gen-se, now with both fluxes from @eq:tx-flux. By the separation of shield and geometry the open and shielded fluxes share the same kernel $G$, and
 
 $
-  "SE"(theta_"TX", bold(c), psi, theta) = 20 log_10 lr(|(integral_0^infinity G(lambda) d lambda) / (integral_0^infinity T(lambda) G(lambda) d lambda)|).
+  "SE"(gamma, bold(c), psi, theta) = 20 log_10 lr(|(integral_0^infinity G(lambda) d lambda) / (integral_0^infinity T(lambda) G(lambda) d lambda)|).
 $ <eq:tx-se>
 
 Unlike @eq:gen-se, the SE is now a function of the six parameters of @sec:tx-invariance.
 
-The remark of @sec:generalisation on poses where $Phi^"open"$ vanishes applies with more force, since the tilted TX loop adds poses of this kind. For $theta_"TX" = pi \/ 2$, a parallel RX loop on the axis, $hat(bold(n))_"RX" = hat(bold(z))$ and $bold(c) = z_0 hat(bold(z))$, the kernel is
+The remark of @sec:generalisation on poses where $Phi^"open"$ vanishes applies with more force, since the tilted TX loop adds poses of this kind. For $gamma = pi \/ 2$, a parallel RX loop on the axis, $hat(bold(n))_"RX" = hat(bold(z))$ and $bold(c) = z_0 hat(bold(z))$, the kernel is
 
 $ G(lambda) = I_1 (j lambda R) e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a cos xi) d xi = 0, $
 

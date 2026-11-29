@@ -90,7 +90,7 @@ $ <eq:gen-flux-xy>
 == Pose of the receiving loop
 #figure(
   image("../images/RX.png", width: 55%),
-  caption: [Receiving loop in $bold(c) = (0, 0, z_0)$ with its local frame tilted over $psi$.],
+  caption: [Receiving loop in $bold(c) = (0, 0, z_0)$ with its local frame tilted over $theta$.],
 ) <fig:gen-loop-pose>
 
 To also tilt the loop, a local frame is attached to it: its centre $bold(c) = (x_0, y_0, z_0)$ and three orthonormal unit vectors $hat(bold(u))$, $hat(bold(v))$ and $hat(bold(n)) = hat(bold(u)) times hat(bold(v))$, see @fig:gen-loop-pose. The loop lies in the plane spanned by $hat(bold(u))$ and $hat(bold(v))$, and $hat(bold(n))$ is its normal. Collecting the three vectors as the columns of a rotation matrix,
@@ -146,20 +146,26 @@ $ <eq:gen-flux>
 The bracket has two parts. The term $R n_z$ comes from the tilt: only the projection of the loop onto the shield plane counts. The terms in $x_0$ and $y_0$ come from the offset of the loop to the axis of the source.
 
 == Checks <sec:gen-special>
-_Uniform field._ For $bold(B) = B_0 hat(bold(z))$ one has $A_phi = B_0 rho \/ 2$, so $A_phi \/ rho = B_0 \/ 2$ is constant. The offset terms are then pure sines and cosines and integrate to zero, and @eq:gen-flux gives $Phi = pi R^2 B_0 n_z$, the flux of a uniform field through a tilted disc.
+==== Uniform field
+For $bold(B) = B_0 hat(bold(z))$ one has $A_phi = B_0 rho \/ 2$, so $A_phi \/ rho = B_0 \/ 2$ is constant. The offset terms are then pure sines and cosines and integrate to zero, and @eq:gen-flux gives $Phi = pi R^2 B_0 n_z$, the flux of a uniform field through a tilted disc.
 
-_Coaxial, parallel loops._ For $bold(c) = z_0 hat(bold(z))$ and $bold(Q) = bold(I)$, one has $x_0 = y_0 = 0$, $n_z = 1$ and $rho(alpha) = R$. @eq:gen-flux becomes $Phi = 2 pi R A_phi (R, z_0)$, the loop-to-loop coupling of @moser2.
+==== Coaxial, parallel loops
+For $bold(c) = z_0 hat(bold(z))$ and $bold(Q) = bold(I)$, one has $x_0 = y_0 = 0$, $n_z = 1$ and $rho(alpha) = R$. @eq:gen-flux becomes $Phi = 2 pi R A_phi (R, z_0)$, the loop-to-loop coupling of @moser2.
 
-_Parallel, laterally displaced loops._ For $bold(Q) = bold(I)$, so that $hat(bold(u)) = hat(bold(x))$, $hat(bold(v)) = hat(bold(y))$ and $n_z = 1$, the offset terms become $x_0 cos alpha + y_0 sin alpha$ and @eq:gen-flux reduces to @eq:gen-flux-xy.
+==== Parallel, laterally displaced loops
+For $bold(Q) = bold(I)$, so that $hat(bold(u)) = hat(bold(x))$, $hat(bold(v)) = hat(bold(y))$ and $n_z = 1$, the offset terms become $x_0 cos alpha + y_0 sin alpha$ and @eq:gen-flux reduces to @eq:gen-flux-xy.
 
-_Small receiving loop._ For $R -> 0$ the flux density is uniform over the disc and $Phi -> pi R^2 thin hat(bold(n)) dot bold(B)^((3)) (bold(c))$. On the axis and with $hat(bold(n)) = hat(bold(z))$, the ratio of the open and shielded flux reduces to the point-wise SE of Moser, @eq:moser-se.
+==== Small receiving loop
+For $R -> 0$ the flux density is uniform over the disc and $Phi -> pi R^2 thin hat(bold(n)) dot bold(B)^((3)) (bold(c))$. On the axis and with $hat(bold(n)) = hat(bold(z))$, the ratio of the open and shielded flux reduces to the point-wise SE of Moser, @eq:moser-se.
 
 == Invariances and degrees of freedom <sec:gen-invariance>
 The pose of the RX loop has six parameters: three for the centre $bold(c)$ and three for the rotation $bold(Q)$. Two of them do not change the flux.
 
-_Rotation about the loop normal._ Rotating the loop over an angle $delta$ about its own normal keeps $hat(bold(n))$, and only shifts the starting point on the circle: $hat(bold(e))(alpha) -> hat(bold(e))(alpha + delta)$ and $hat(bold(t))(alpha) -> hat(bold(t))(alpha + delta)$. It is the same circle, traversed in the same sense, and since the integrand of @eq:gen-flux is $2 pi$-periodic, $Phi$ does not change. The flux therefore depends on $bold(Q)$ only through $hat(bold(n))$.
+==== Rotation about the loop normal
+Rotating the loop over an angle $delta$ about its own normal keeps $hat(bold(n))$, and only shifts the starting point on the circle: $hat(bold(e))(alpha) -> hat(bold(e))(alpha + delta)$ and $hat(bold(t))(alpha) -> hat(bold(t))(alpha + delta)$. It is the same circle, traversed in the same sense, and since the integrand of @eq:gen-flux is $2 pi$-periodic, $Phi$ does not change. The flux therefore depends on $bold(Q)$ only through $hat(bold(n))$.
 
-_Rotation about the axis of the source._ Source and shield are axisymmetric, so rotating the complete RX loop about the $z$-axis does not change what it sees: $n_z$, $rho(alpha)$ and $z(alpha)$ stay the same, and so does $Phi$.
+==== Rotation about the axis of the source
+Source and shield are axisymmetric, so rotating the complete RX loop about the $z$-axis does not change what it sees: $n_z$, $rho(alpha)$ and $z(alpha)$ stay the same, and so does $Phi$.
 
 The flux is thus a function of four parameters: the distance $rho_0 = sqrt(x_0^2 + y_0^2)$ of the centre to the axis, the height $z_0$, and the two angles that fix $hat(bold(n))$. Using the second invariance, the centre may be placed in the $x z$-plane, $y_0 = 0$. The same holds for the SE, since the open and shielded vector potentials have the same symmetry.
 
@@ -189,7 +195,7 @@ $
   hat(bold(n)) = vec(sin theta cos psi, -sin psi, cos theta cos psi).
 $ <eq:gen-n-euler>
 
-The tilt $beta$ of the loop with respect to the shield normal follows from $cos beta = n_z = cos psi cos theta$. Substituting @eq:gen-n-euler in @eq:gen-rhoz gives
+The normal component along the shield normal is $n_z = cos psi cos theta$. Substituting @eq:gen-n-euler in @eq:gen-rhoz gives
 
 $
   x(alpha) & = x_0 + R (cos theta cos alpha + sin theta sin psi sin alpha), \
@@ -207,9 +213,9 @@ $ <eq:gen-flux-euler>
 For $psi = theta = 0$ this reduces to @eq:gen-flux-xy.
 
 == Range of validity <sec:gen-validity>
-The third assumption of @sec:gen-geometry limits the pose. By @eq:gen-rhoz, $z(alpha) - z_0 = R (u_z cos alpha + v_z sin alpha)$, whose minimum is $-R sqrt(u_z^2 + v_z^2)$. The third row of $bold(Q)$ is a unit vector, so $u_z^2 + v_z^2 = 1 - n_z^2 = sin^2 beta$. The receiving loop lies entirely in region 3 if and only if
+The third assumption of @sec:gen-geometry limits the pose. By @eq:gen-rhoz, $z(alpha) - z_0 = R (u_z cos alpha + v_z sin alpha)$, whose minimum is $-R sqrt(u_z^2 + v_z^2)$. The third row of $bold(Q)$ is a unit vector, so $u_z^2 + v_z^2 = 1 - n_z^2$. The receiving loop lies entirely in region 3 if and only if
 
-$ z_0 - R sin beta > c. $ <eq:gen-validity>
+$ z_0 - R sqrt(1 - n_z^2) > c. $ <eq:gen-validity>
 
 == Shielding effectiveness of an arbitrarily placed loop
 The open-circuit voltage is proportional to the flux, so the SE of a receiving loop in an arbitrary pose is defined as

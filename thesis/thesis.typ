@@ -63,9 +63,9 @@
   // article: true,          // short-report layout, no front matter
 
   // --- front and back matter ------------------------------------------------
-  preface: include "sections/preface.typ",
-  abstract: include "sections/abstract.typ",
-  // dutch-summary: include "sections/dutch-summary.typ",
+  preface: include "chapters/preface.typ",
+  abstract: include "chapters/abstract.typ",
+  // dutch-summary: include "chapters/dutch-summary.typ",
 
   // \listoffiguresandtables -- one section, two subheadings.
   list-of-figures: true,
@@ -91,7 +91,7 @@
   ),
 
   bibliography: bibliography("references.bib"),
-  // appendices: include "sections/appendix-1.typ",
+  // appendices: include "chapters/appendix-1.typ",
 
   // transparency-statement: true,
 
@@ -127,8 +127,8 @@
   }
 }
 
-#include "sections/1-intro.typ"
-#include "sections/3-SotA.typ"
-#include "sections/4-generalisation.typ"
-#include "sections/5-tx-rotation.typ"
-#include "sections/6-verification.typ"
+#include "chapters/1-intro.typ"
+#include "chapters/2-SotA.typ"
+#include "chapters/3-rx.typ"
+#include "chapters/4-tx.typ"
+#include "chapters/5-software.typ"
