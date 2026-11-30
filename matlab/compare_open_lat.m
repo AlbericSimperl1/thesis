@@ -1,7 +1,7 @@
 % Open geval, laterale verschuiving zonder kanteling, effect van de RX-geleider (assumptie 2):
 %   kolom links : RX-lus als geleider in NEC (R_RX = 0.05 m, 1 ohm op segment 1) -> rxtx_lat.nec
 %   kolom rechts: geen RX-lus in NEC (enkel integratiepad)                        -> tx_lat.nec
-%   rijen       : geometrie / MATLAB / NEC / MATLAB - NEC
+%   rijen       : geometrie / MATLAB / NEC / MATLAB - NEC (RX-lus rechts als stippellijn: enkel integratiepad)
 % Zelfde opbouw als compare_open_rx.m, maar R = I en het RX-centrum ligt op (x0, 0, d) t.o.v. de TX.
 % Eerst NEC draaien vanuit matlab/nec:
 %   nec2++ -i models/rxtx_lat.nec -o out/rxtx_lat.out
@@ -19,8 +19,7 @@ d        = 0.30;
 x0       = 0.10;           % RX-centrum t.o.v. TX; in NEC staat de TX op (-x0, 0, 0)
 nec_files = {fullfile('nec', 'out', 'rxtx_lat.out'), fullfile('nec', 'out', 'tx_lat.out')};
 col_titles = {'RX loop as conductor', 'RX loop omitted'};
-% 4nec2-screenshots zoals in compare_open_rx.m; ontbreken ze, dan wordt de geometrie getekend.
-geo_png   = fullfile('..', 'thesis', 'images', {'nec-geometry-rxtx-lat.png', 'nec-geometry-tx-lat.png'});
+geo_png   = fullfile('..', 'thesis', 'images', {'nec-geometry-rxtx-lat.png', 'nec-geometry-rxtx-lat-dotted.png'});
 out_png   = fullfile('..', 'thesis', 'images', 'nec-matlab-open-lat.png');
 
 %% ---------------- NEC inlezen ----------------
@@ -64,32 +63,21 @@ fprintf('Onder RX-lus, gem. H_NEC/H_MATLAB: met RX %.4f, zonder RX %.4f\n', ...
 fprintf('==============================================\n');
 
 %% ---------------- Figuur (thesis) ----------------
-% 2 kolommen x 4 rijen, assen manueel in cm (zoals compare_open_rx.m).
+% 2 kolommen x 4 rijen, assen manueel in cm (zoals compare_open_rx.m vroeger).
 fig = figure('Color', 'w', 'Units', 'centimeters', 'Position', [2 2 16 20.6]);
 if exist('theme', 'file'), theme(fig, 'light'); end
 s  = 4.4;  gx = [1.4 6.2];                       % asgrootte, x-positie kolommen [cm]
 gy = [16.5 11.5 6.3 1.1];                        % y-positie rijen [cm] (geometrie bovenaan)
 clim_H = [min(H_mat(:)), max(H_mat(:))];   % schaal van het model; NEC satureert vlak bij de RX-draad
-dmax   = max(abs([dH{1}(:); dH{2}(:)]));       % gedeelde, symmetrische schaal voor beide kolommen
+dmax   = max(abs([dH{1}(:); dH{2}(:)]));       % gedeelde, symmetrische schaal: toont hoe groot het RX-effect is
 labels = 'abcdefgh';
-tt = linspace(0, 2*pi, 181);
 
 ax = gobjects(4, 2);
 for j = 1:2
     % rij 1: geometrie (NEC-frame)
     ax(1, j) = axes(fig, 'Units', 'centimeters');
-    if isfile(geo_png{j})
-        image(ax(1, j), imread(geo_png{j}));
-        axis(ax(1, j), 'image', 'off');
-    else
-        hold(ax(1, j), 'on');
-        plot3(ax(1, j), -x0 + rTX*cos(tt), rTX*sin(tt), 0*tt, 'b', 'LineWidth', 1.2);           % TX
-        rx_style = {'r-', 'r:'};
-        plot3(ax(1, j), rRX*cos(tt), rRX*sin(tt), d + 0*tt, rx_style{j}, 'LineWidth', 1.2);   % RX
-        plot3(ax(1, j), [xu(1) xu(end) xu(end) xu(1) xu(1)], [yu(1) yu(1) yu(end) yu(end) yu(1)], ...
-            z_nh*ones(1, 5), 'Color', [0.5 0.5 0.5]);                                         % NH-vlak
-        view(ax(1, j), 30, 20); axis(ax(1, j), 'equal', 'off');
-    end
+    image(ax(1, j), imread(geo_png{j}));
+    axis(ax(1, j), 'image', 'off');
     title(ax(1, j), sprintf('(%s) %s', labels(j), col_titles{j}), 'FontWeight', 'normal', 'Color', 'k', 'Visible', 'on');
 
     % rijen 2-4: kaarten in het RX-vlak
@@ -97,7 +85,7 @@ for j = 1:2
     names = {'MATLAB', 'NEC-2', 'MATLAB - NEC-2'};
     for i = 2:4
         ax(i, j) = axes(fig, 'Units', 'centimeters');
-        imagesc(ax(i, j), xu, yu, data{i-1}, 'AlphaData', ~isnan(data{i-1}));
+        imagesc(ax(i, j), xu, yu, data{i-1});
         set(ax(i, j), 'YDir', 'normal', 'Color', 'w', 'XColor', 'k', 'YColor', 'k', 'Box', 'on', ...
             'XTick', -0.1:0.1:0.1, 'YTick', -0.2:0.1:0.2, 'XTickLabelRotation', 0, 'DataAspectRatio', [1 1 1]);
         title(ax(i, j), sprintf('(%s) %s', labels(2*(i-1) + j), names{i-1}), 'FontWeight', 'normal', 'Color', 'k');

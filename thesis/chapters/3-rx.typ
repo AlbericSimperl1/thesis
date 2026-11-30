@@ -175,7 +175,7 @@ The loop is oriented by two rotations about the global axes: first over $psi$ ab
 $
   bold(R)_x (psi) = mat(1, 0, 0; 0, cos psi, -sin psi; 0, sin psi, cos psi), quad
   bold(R)_y (theta) = mat(cos theta, 0, sin theta; 0, 1, 0; -sin theta, 0, cos theta).
-$
+$ <eq:gen-rot>
 
 The rotation applied first stands on the right, so that
 

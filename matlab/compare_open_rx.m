@@ -1,7 +1,8 @@
 % Open geval, effect van de RX-geleider (assumptie 2):
 %   kolom links : RX-lus als geleider in NEC (R_RX = 0.05 m, 1 ohm op segment 1) -> rxtx.nec
 %   kolom rechts: geen RX-lus in NEC (enkel integratiepad)                        -> tx.nec
-%   rijen       : geometrie (4nec2-screenshot) / MATLAB / NEC / MATLAB - NEC
+%   figuur      : enkel kolom rechts, in 1 rij: geometrie / MATLAB / NEC / MATLAB - NEC
+%                 (kolom links enkel in de console-uitvoer)
 % Eerst NEC draaien vanuit matlab/nec:
 %   nec2++ -i models/rxtx.nec -o out/rxtx.out
 %   nec2++ -i models/tx.nec   -o out/tx.out
@@ -19,7 +20,7 @@ c        = [0; 0; d];      % RX centrum = pivot
 zeta_deg = 15;             % TX tilt om x in NEC; model: RX tilt psi = -zeta
 nec_files = {fullfile('nec', 'out', 'rxtx.out'), fullfile('nec', 'out', 'tx.out')};
 col_titles = {'RX loop as conductor', 'RX loop omitted'};
-geo_png   = fullfile('..', 'thesis', 'images', {'nec-geometry-rxtx.png', 'nec-geometry-tx.png'});
+geo_png   = fullfile('..', 'thesis', 'images', 'nec-geometry-rxtx-dotted.png');   % RX-lus als stippellijn
 out_png   = fullfile('..', 'thesis', 'images', 'nec-matlab-open-rx.png');
 
 %% ---------------- NEC inlezen ----------------
@@ -66,47 +67,40 @@ fprintf('Onder RX-lus, gem. H_NEC/H_MATLAB: met RX %.4f, zonder RX %.4f\n', ...
 fprintf('==============================================\n');
 
 %% ---------------- Figuur (thesis) ----------------
-% 2 kolommen x 4 rijen, assen manueel in cm (zoals compare_open.m).
-fig = figure('Color', 'w', 'Units', 'centimeters', 'Position', [2 2 16 20.6]);
+% Enkel het geval zonder RX-lus, in 1 rij: geometrie / MATLAB / NEC / verschil. Assen manueel in cm.
+% De geometrie is de screenshot met beide lussen, de RX-lus als stippellijn (enkel integratiepad).
+H_open = H_nec{2}; dH_open = dH{2};
+fig = figure('Color', 'w', 'Units', 'centimeters', 'Position', [2 2 18.8 5.4]);
 if exist('theme', 'file'), theme(fig, 'light'); end
-s  = 4.4;  gx = [1.4 6.2];                       % asgrootte, x-positie kolommen [cm]
-gy = [16.5 11.5 6.3 1.1];                        % y-positie rijen [cm] (geometrie bovenaan)
-clim_H = [min(H_mat(:)), max(H_mat(:))];   % schaal van het model; NEC satureert vlak bij de RX-draad
-dmax   = max(abs([dH{1}(:); dH{2}(:)]));       % gedeelde, symmetrische schaal voor beide kolommen
-labels = 'abcdefgh';
+s = 3.4; b = 1.1;                                          % asgrootte en onderrand [cm]
+pos   = {[0 b 3.6 s], [4.6 b s s], [8.2 b s s], [13.6 b s s]};   % (a) geometrie, (b), (c), (d)
+cbpos = {[11.75 b 0.25 s], [17.15 b 0.25 s]};             % kleurbalken naast (c) en (d)
+clim_H = [min([H_mat(:); H_open(:)]), max([H_mat(:); H_open(:)])];
 
-ax = gobjects(4, 2);
-for j = 1:2
-    % rij 1: geometrie
-    ax(1, j) = axes(fig, 'Units', 'centimeters');
-    image(ax(1, j), imread(geo_png{j}));
-    axis(ax(1, j), 'image', 'off');
-    title(ax(1, j), sprintf('(%s) %s', labels(j), col_titles{j}), 'FontWeight', 'normal', 'Color', 'k', 'Visible', 'on');
-
-    % rijen 2-4: kaarten in het RX-vlak
-    data = {H_mat, H_nec{j}, dH{j}};
-    names = {'MATLAB', 'NEC-2', 'MATLAB - NEC-2'};
-    for i = 2:4
-        ax(i, j) = axes(fig, 'Units', 'centimeters');
-        imagesc(ax(i, j), xu, yu, data{i-1}, 'AlphaData', ~isnan(data{i-1}));
-        set(ax(i, j), 'YDir', 'normal', 'Color', 'w', 'XColor', 'k', 'YColor', 'k', 'Box', 'on', ...
-            'XTick', -0.1:0.1:0.1, 'YTick', -0.2:0.1:0.2, 'XTickLabelRotation', 0, 'DataAspectRatio', [1 1 1]);
-        title(ax(i, j), sprintf('(%s) %s', labels(2*(i-1) + j), names{i-1}), 'FontWeight', 'normal', 'Color', 'k');
-        if i < 4, set(ax(i, j), 'XTickLabel', []); else, xlabel(ax(i, j), 'x_{RX} [m]'); end
-        if j == 2, set(ax(i, j), 'YTickLabel', []); else, ylabel(ax(i, j), 'y_{RX} [m]'); end
-        if i < 4
-            colormap(ax(i, j), parula); clim(ax(i, j), clim_H);
-        else
-            colormap(ax(i, j), bwr(256)); clim(ax(i, j), [-1 1] * dmax);
-        end
-    end
+ax = gobjects(1, 4);
+ax(1) = axes(fig, 'Units', 'centimeters');
+image(ax(1), imread(geo_png));
+axis(ax(1), 'image', 'off');
+title(ax(1), '(a) Geometry', 'FontWeight', 'normal', 'Color', 'k', 'Visible', 'on');
+data  = {H_mat, H_open, dH_open};
+names = {'(b) MATLAB', '(c) NEC-2', '(d) MATLAB - NEC-2'};
+for i = 2:4
+    ax(i) = axes(fig, 'Units', 'centimeters');
+    imagesc(ax(i), xu, yu, data{i-1});
+    set(ax(i), 'YDir', 'normal', 'Color', 'w', 'XColor', 'k', 'YColor', 'k', 'Box', 'on', ...
+        'XTick', -0.1:0.1:0.1, 'YTick', -0.2:0.1:0.2, 'XTickLabelRotation', 0, 'DataAspectRatio', [1 1 1]);
+    title(ax(i), names{i-1}, 'FontWeight', 'normal', 'Color', 'k');
+    xlabel(ax(i), 'x_{RX} [m]');
+    if i == 2, ylabel(ax(i), 'y_{RX} [m]'); else, set(ax(i), 'YTickLabel', []); end
 end
-cb  = colorbar(ax(2, 2), 'Color', 'k'); cb.Label.String  = 'H_{tot} [(mA/m)/A]';          % rijen 2-3
-cb4 = colorbar(ax(4, 2), 'Color', 'k'); cb4.Label.String = '\DeltaH_{tot} [(mA/m)/A]';    % rij 4
+colormap(ax(2), parula); colormap(ax(3), parula); clim(ax(2), clim_H); clim(ax(3), clim_H);
+colormap(ax(4), bwr(256)); clim(ax(4), [-1 1] * max(abs(dH_open(:))));   % symmetrisch rond 0
+cb  = colorbar(ax(3), 'Color', 'k'); cb.Label.String  = 'H_{tot} [(mA/m)/A]';         % gedeeld door (b) en (c)
+cb4 = colorbar(ax(4), 'Color', 'k'); cb4.Label.String = '\DeltaH_{tot} [(mA/m)/A]';
 fontsize(fig, 9, 'points');
-for i = 1:4, for j = 1:2, ax(i, j).Position = [gx(j) gy(i) s s - (i == 1)*1.0]; end, end
-cb.Units  = 'centimeters'; cb.Position  = [gx(2) + s + 0.3, gy(3), 0.25, gy(2) + s - gy(3)];
-cb4.Units = 'centimeters'; cb4.Position = [gx(2) + s + 0.3, gy(4), 0.25, s];
+for i = 1:4, ax(i).Position = pos{i}; end                 % na colorbar(): die verkleint de assen
+cb.Units  = 'centimeters'; cb.Position  = cbpos{1};
+cb4.Units = 'centimeters'; cb4.Position = cbpos{2};
 
 exportgraphics(fig, out_png, 'Resolution', 600, 'BackgroundColor', 'white');
 fprintf('Opgeslagen: %s\n', out_png);

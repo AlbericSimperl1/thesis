@@ -1,0 +1,13 @@
+CM  TX in de oorsprong, gamma = 20 deg om y, zeta = 0 deg om x; RX-lus weggelaten
+CM  RX (integratiepad, R = 0.05 m) vlak in (0, 0, 0.30), NH in het RX-vlak
+CE
+GA  2  36   0.15     0  360   0.001
+GM  0  0    90       0  0     0       0       0       2
+GM  0  0    0  20  0     0       0       0       2
+GE  0
+GN  -1
+EK
+EX  0  2    1        0  1     0       0
+FR  0  0    0        0  10    0
+NH  0  200  200      1  -0.0995  -0.0995  0.30  0.001  0.001  0
+EN

@@ -5,7 +5,7 @@ By checking @sec:gen-special and @sec:tx-special there is only an indication tha
 Even more, all expressions are evaluated numerically. The flux is a double integral since it integrates over both the RX loop and the spectral variable. The integrand itself oscillates and decays exponentially. To translate the mathematics into a program, a lot of freedom occurs, such as the coordinate transformations' instance, the numerical basis of the loop and field and the limits of the spectral integral. None of these choices are visible in the analytical derivation.
 
 The reference is provided by two full-wave solvers, both of which solve Maxwell's equations directly. They don't share the formulation or the analytical model, so the agreements found cannot be a result of a common error. 
-A perfect agreement can not be expected, since the solvers do not make all the assumptions of @sec:gen-geometry and @sec:tx-geometry. These differences are listed in @sec:ver-solvers.
+A perfect agreement can not be expected, since the solvers do not make all the assumptions of @sec:gen-geometry and @sec:tx-geometry. These differences are listed in @sec:ver-deviations.
 
 The error between the model and solver follows from two seperate differences in approach. Firstly, the model may have some errors of its own, which this chapter is meant to detect. Secondly, the model omits some physical effects. To keep these differences seperated, the geometry is configured to keep the omitted effects relatively small.
 
@@ -18,8 +18,7 @@ With this loop divided in 250 straight segments.
 All results are normalised to a TX current of $1$ A. For NEC, the field is divided by the current that NEC computes at the feed point of the TX loop.
 
 == Reference solvers <sec:ver-solvers>
-The solvers used do not make all the assumptions of @sec:gen-geometry and @sec:tx-geometry, so a perfect agreement can not be expected. The most important difference is the RX loop itself. In the model the RX loop is defined to be an integration path, by assumption 2 of @sec:gen-geometry it is an open circuit. The computed flux follows only from the produced field and the shield. Full-wave solvers  model the RX loop as a conductor. The field induces a current in it, whoch will produce its own field. This field then adds to the flux through the RX loop. Furthermore, it couples back very weakly to the shield and TX loop and induces additional eddy currents in the shield. The analytical model does not include any of these contributions. In addition, the solvers retain a propagating EM wave, which the quasi-static model neglects. 
-Lastly, all conductors are represented by a finite number of segments or mesh elements rather than as ideal circles.
+The solvers used do not make all the assumptions of @sec:gen-geometry and @sec:tx-geometry, so a perfect agreement can not be expected. The resulting deviations are listed in @sec:ver-deviations.
 
 === NEC <sec:ver-nec>
 NEC-2 @burke1981 is a method of moments (MoM) solver. Only the conductors are discretised in solvers as these, every wire is divided into short segments and the unknown current is expanded in basis functions on these segments. By demanding that the tangential electric field vanishes on the PEC wires gives the electric-field integral equation, which becomes $bold(Z) bold(I) = bold(V)$ in testing for the segment currents. The field in any point can be expressed as the sum of the contributions of all segments because of this @koraqi2026.
@@ -32,7 +31,7 @@ This thesis uses NEC to verify the geometric transformations. Since the conducto
 // maken rx lus 
 The command `GA` with ID tag 1 creates the RX loop as a circle of 36 segments. `GM` rotates this loop 90° into a horizontal plane and moves it to the desired height $d$, placing it in $(0, 0, d)$. The final flag indicates to which ID this shift is applied. `LD` places a small series resistance of 1 Ω on the first segment of the RX loop.
 // tx loop maken
-A second `GA` command, now with ID 2 constructs a loop identical to the first. The next two `GM` commands then place the loop parallel to the first in $(0, 0, 0)$. After which the second `GM` tilts the loop over $zeta$ about $hat(x)$ and places it in a point $(a, b, c)$ such that the relative rotation of the RX loop $psi = zeta$. Since `GM` rotates about the origin and not about the RX centre $bold(c) = (0, 0, d)$, this point is the translation $(bold(I) - bold(R)_x (zeta)) bold(c)$,
+A second `GA` command, now with ID 2 constructs a loop identical to the first. The next two `GM` commands then place the loop parallel to the first in $(0, 0, 0)$. After which the second `GM` tilts the loop over $zeta$ about $hat(x)$ and places it in a point $(a, b, c)$ such that the relative rotation of the RX loop is $psi = -zeta$. Since `GM` rotates about the origin and not about the RX centre $bold(c) = (0, 0, d)$, this point is the translation $(bold(I) - bold(R)_x (zeta)) bold(c)$,
 
 $ (a, b, c) = (0, thin d sin zeta, thin d (1 - cos zeta)). $ <eq:ver-nec-shift>
 
@@ -64,7 +63,7 @@ Geometrically, a rotation about $bold(c)$ preserves the distance to $bold(c)$ an
 
 With a shield this swap is no longer allowed, since the shield fixes a direction. Since the shield will always be parallel to $hat(x)$ and $hat(y)$ of the global frame, the direction will always be fixed the exact same way.
 
-Evidently, direct rotation and displacement of the TX loop can be implemented directly in the geometry. Since the generalisation of @sec:tx-rotation already describes the pose of the TX loop, all degrees of freedom can be set without the swap above, as long as the displacement is $-bold(c)$. The angle can then be used as is, so $zeta$ or $gamma$ goes straight into the `GM` card.
+Evidently, direct rotation and displacement of the TX loop can be implemented directly in the geometry. Since the generalisation of @sec:tx-rotation already describes the pose of the TX loop, all degrees of freedom can be set without the swap above, as long as the displacement is $-bold(c)$. The angles can then be used as is. NEC-2 applies the rotations of a `GM` card in the order $x$, $y$, $z$, so with ROX $= zeta$, ROY $= gamma$ and ROZ $= 0$ the card performs exactly $bold(Q)_"TX" = bold(R)_y (gamma) bold(R)_x (zeta)$ of @eq:tx-q-euler.
 
 ==== Reading the output
 A MATLAB script reads two important blocks from the output file. Firstly, the feed current of the TX loop under `ANTENNA INPUT PARAMETERS`. All fields are divided by said current to normalise them to 1 A. Secondly, the near-field table under `NEAR MAGNETIC FIELDS`, with the magnitude and phase of $H_x$, $H_y$ and $H_z$ per grid point. Using these values $|bold(H)|$ is computed. Every point is mapped to the frame of the model as above and compared in @sec:ver-rx-open.
@@ -77,6 +76,46 @@ A MATLAB script reads two important blocks from the output file. Firstly, the fe
 // - opbouw geometrie: variabelen & materiaalparameters
 // - dun schild: skin depth ~0.24 mm vs t = 0.2 mm -> mesh door de dikte of thin-layer/impedantie-rvw
 
+=== Sources of deviation <sec:ver-deviations>
+The most important difference is the RX loop itself. In the model the RX loop is defined to be an integration path, by assumption 2 of @sec:gen-geometry it is an open circuit. The computed flux follows only from the produced field and the shield. Full-wave solvers  model the RX loop as a conductor. The field induces a current in it, whoch will produce its own field. This field then adds to the flux through the RX loop. Furthermore, it couples back very weakly to the shield and TX loop and induces additional eddy currents in the shield. The analytical model does not include any of these contributions. In addition, the solvers retain a propagating EM wave, which the quasi-static model neglects. 
+Lastly, all conductors are represented by a finite number of segments or mesh elements rather than as ideal circles.
+
+// TODO: grootte per effect (NEC, open geval)
+//   - NEC bouwt een veelhoek (36 segmenten, ~0.5 % minder oppervlak)
+//   - NEC: golf (kr ~ 0.06, ~0.2 %), MATLAB: Biot-Savart
+//   - niet-uniforme stroom vanaf voedingspunt (+0.49 % aan overkant)
+//   - na correctie: 0.13 %
+
+== Verification of lateral displacement <sec:ver-lat>
+The first test isolates the lateral offset terms of @eq:gen-flux. Both loops are parallel, $bold(Q)_"RX" = bold(I)$, and the RX centre lies at $bold(c) = (x_0, 0, d)$ with $x_0 = 0.10$ m and $d = 0.30$ m. In NEC-2 the RX loop stays at $(0, 0, d)$ and the TX loop is displaced to $(-x_0, 0, 0)$, so that the `NH` grid remains centred on the RX loop. A point $bold(p)'$ of this grid corresponds to $bold(p) = bold(p)' + x_0 hat(bold(x))$ in the frame of the model. The decks are otherwise those of @lst:ver-nec-deck with $zeta = 0$.
+
+
+#figure(
+  image("../images/nec-matlab-open-lat.png", width: 75%),
+  caption: [Verification of the laterally displaced model against NEC, left: RX loop as a conductor, right: RX loop dashed as the integration path.],
+) <fig:ver-lat>
+
+
+The configuration is solved twice, once with the RX loop as a conductor and once with the RX loop omitted. With the RX loop present, the current induced in it significantly lowers the field near the loop, with the maximum deviation reaching 73 %. This is the effect excluded by assumption 2 of @sec:gen-geometry, and it is far larger than any error the verification has to detect. All further NEC results are therefore computed without the RX loop, which then only serves as integration path. In that case the model and NEC agree within 0.26 %, with a mean deviation of 0.13 %, see @tab:ver-lat.
+
+#figure(
+  table(
+    columns: 2,
+    align: (left, right),
+    table.header([*Quantity*], [*Value*]),
+    [Maximum relative deviation $|Delta H| \/ H_"NEC"$], [0.26 %],
+    [Mean relative deviation $|Delta H| \/ H_"NEC"$], [0.13 %],
+    [Range of $Delta H = H_"model" - H_"NEC"$], [$-0.81$ to $0.13$ (mA/m)/A],
+    [Mean $H_"NEC" \/ H_"model"$ inside the RX loop], [1.0015],
+  ),
+  caption: [Deviation between the model and NEC-2 for the lateral displacement with the RX loop omitted, over the $200 times 200$ grid of @fig:ver-lat.],
+) <tab:ver-lat>
+
+// #figure(
+//   image("../images/nec-matlab-open-lat.png", width: 75%),
+//   caption: [Lateral displacement $x_0 = 0.10$ m, $d = 0.30$ m. Left: RX loop as a conductor in NEC-2, right: RX loop omitted, the dashed loop is only the integration path. (a, b) NEC-2 geometry, (c, d) quasi-static Biot--Savart, (e, f) NEC-2 at 10 MHz, (g, h) difference. Total magnetic field in the plane $z = d - 1$ cm per ampere TX current.],
+// ) <fig:ver-lat>
+
 == Verification of the RX rotation <sec:ver-rx>
 
 === Unshielded case <sec:ver-rx-open>
@@ -86,11 +125,7 @@ A MATLAB script reads two important blocks from the output file. Firstly, the fe
 // - aannames
 // - beperkingen: r_RX -> 0, anders impact geinduceerde stroom in RX
 // - resultaat: max 0.31 %, gemiddeld 0.17 %
-// - waarom verschil (elk met grootte):
-//   - NEC bouwt een veelhoek (36 segmenten, ~0.5 % minder oppervlak)
-//   - NEC: golf (kr ~ 0.06, ~0.2 %), MATLAB: Biot-Savart
-//   - niet-uniforme stroom vanaf voedingspunt (+0.49 % aan overkant)
-//   - na correctie: 0.13 %
+// - waarom verschil: zie @sec:ver-deviations
 // - open geval: gekantelde TX in NEC = gekantelde RX in MATLAB
 
 // #figure(
@@ -99,7 +134,7 @@ A MATLAB script reads two important blocks from the output file. Firstly, the fe
 // ) <fig:ver-rx-open>
 
 #figure(
-  image("../images/nec-matlab-open-rx.png", width: 75%),
+  image("../images/nec-matlab-open-rx.png", width: 100%),
   caption: [Effect of the RX conductor.],
 ) <fig:ver-rx-conductor>
 

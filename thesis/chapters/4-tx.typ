@@ -52,11 +52,35 @@ where $bold(L)$, the spectrum of the loop, holds all information on the shape, s
 
 The shield is homogeneous, isotropic and bounded by the planes $z = b$ and $z = c$. Consider a single component, in which every field quantity depends on $x$ and $y$ through $e^(j bold(lambda) dot bold(rho))$. For such a component, Maxwell's equations and the interface conditions @eq:bc separate the field into a part with $E_z = 0$, transverse electric (TE) with respect to $hat(bold(z))$, and a part with $H_z = 0$, transverse magnetic (TM).
 
-The TM part does not exist outside the shield. Because $nabla dot bold(B) = 0$ and $H_z = 0$, its transverse magnetic field is perpendicular to $bold(lambda)$. In air, outside the sources, the field is curl-free, so every component is the gradient of a function proportional to $e^(j bold(lambda) dot bold(rho))$ and its transverse field is parallel to $bold(lambda)$. This holds for the incident field as well as for the field reflected by the shield. Inside the shield the TM part has the form $bold(H) = h(z) thin (hat(bold(z)) times hat(bold(lambda))) thin e^(j bold(lambda) dot bold(rho))$, and by @eq:diffusion
+The shield reacts to the incident field only through the eddy currents $bold(J) = sigma bold(E)$ induced in it, see @sec:eddy. In the TE part $E_z = 0$, so its eddy currents flow parallel to the shield. The TM part would also need a current $J_z$ into the screen. This part cannot exist, whatever the orientation of the source.
 
-$ (d^2 h) / (d z^2) = tau^2 h, quad b < z < c, $
+Outside the shield there is no TM field. Because $nabla dot bold(B) = 0$ and $H_z = 0$, its transverse magnetic field is perpendicular to $bold(lambda)$. In air, outside the sources, the field is curl-free, so every component is the gradient of a function proportional to $e^(j bold(lambda) dot bold(rho))$ and its transverse field is parallel to $bold(lambda)$. This holds for the incident field as well as for the field reflected by the shield.
 
-with $tau$ from @eq:moser-tau. Continuity of the tangential magnetic field requires $h(b) = h(c) = 0$. The first condition leaves $h = h_0 sinh(tau (z - b))$, and the second one then requires $sinh(tau t) = 0$, so $tau t in j pi ZZ$. That would make $tau^2$ real and non-positive, which is impossible since $"Re" tau^2 = lambda^2 > 0$. Hence $h equiv 0$: whatever the orientation of the source, the field in all three regions is TE.
+Inside the shield the TM part has $H_z = 0$, and since $mu$ is constant in the shield, $nabla dot bold(H) = j bold(lambda) dot bold(H) = 0$. The field is thus perpendicular to both $hat(bold(z))$ and $bold(lambda)$, and has the form
+
+$ bold(H) = h(z) thin hat(bold(w)) thin e^(j bold(lambda) dot bold(rho)), quad hat(bold(w)) = hat(bold(z)) times hat(bold(lambda)). $ <eq:tx-tm-form>
+
+The profile $h(z)$ follows from Maxwell's equations in the shield. With the displacement current neglected, as in @sec:lf-shielding,
+
+$ nabla times bold(H) = sigma bold(E), quad nabla times bold(E) = -j omega mu bold(H). $
+
+Taking the curl of the first equation and substituting the second gives $nabla times nabla times bold(H) = sigma nabla times bold(E) = -j omega mu sigma bold(H)$. With $nabla times nabla times bold(H) = nabla (nabla dot bold(H)) - nabla^2 bold(H)$ and $nabla dot bold(H) = 0$, this is the diffusion equation @eq:diffusion, $nabla^2 bold(H) = j omega mu sigma bold(H)$. In @eq:tx-tm-form $hat(bold(w))$ is constant, and the derivatives along $x$ and $y$ only bring down factors $j lambda_x$ and $j lambda_y$, so that
+
+$ nabla^2 bold(H) = (h'' - (lambda_x^2 + lambda_y^2) h) thin hat(bold(w)) thin e^(j bold(lambda) dot bold(rho)) = j omega mu sigma thin h thin hat(bold(w)) thin e^(j bold(lambda) dot bold(rho)). $
+
+The direction and the dependence on $x$ and $y$ drop out on both sides, and a one-dimensional equation for $h$ remains,
+
+$ (d^2 h) / (d z^2) = (lambda^2 + j omega mu sigma) thin h = tau^2 h, quad b < z < c. $ <eq:tx-tm-h>
+
+The eddy current that belongs to this field follows from the first Maxwell equation. Its component into the screen is
+
+$ J_z = (nabla times bold(H))_z = j lambda thin h(z) thin e^(j bold(lambda) dot bold(rho)). $
+
+The TE part has $E_z = 0$, so $(nabla times bold(H))_z = 0$ and its transverse field is parallel to $bold(lambda)$; the $hat(bold(w))$-component of the field in the shield is therefore $h$ alone. Outside the shield the field is curl-free and its $hat(bold(w))$-component is zero. Continuity of the tangential magnetic field then requires $h(b) = h(c) = 0$, which by the expression for $J_z$ means that no eddy current leaves the shield through its faces.
+
+The general solution of @eq:tx-tm-h is $h = A e^(tau (z - b)) + B e^(-tau (z - b))$. The condition at $z = b$ gives $B = -A$, so $h = 2 A sinh(tau (z - b))$. A non-zero solution that also vanishes at $z = c$ would be a standing wave across the thickness, which requires $sinh(tau t) = 0$, so $tau t in j pi ZZ$ and $tau^2 = -(n pi \/ t)^2$, real and non-positive. Since $"Re" tau^2 = lambda^2 > 0$, the field in the shield diffuses instead of oscillating, such a solution does not exist, and $A = 0$. Hence $h equiv 0$ and $J_z equiv 0$.
+
+The eddy currents therefore flow parallel to the shield for every orientation of the source. For a source parallel to the shield these are the azimuthal currents of Moser; for a tilted source they are no longer azimuthal, but they remain in the plane of the shield. The field in all three regions is TE, the case solved by Moser.
 
 For the TE part, the continuation through the shield is a one-dimensional problem in $z$ with the interface conditions @eq:bc. Since the shield is isotropic in its plane, this problem depends on $bold(lambda)$ only through its length $lambda$. A component that is incident on the shield therefore emerges in region 3 multiplied by a coefficient $T(lambda)$, the transmission coefficient of @eq:spectrum, which depends neither on the direction of $bold(lambda)$ nor on the source.
 
@@ -251,7 +275,7 @@ The rotation $bold(Q)_"TX"$ adds three parameters to the six of the RX pose. Thr
 The argument of @sec:gen-invariance applies to both loops, and @eq:tx-flux depends on $bold(Q)_"TX"$ and $bold(Q)$ only through $hat(bold(n))_"TX"$ and $hat(bold(n))_"RX"$.
 
 ==== Rotation of the complete configuration about $hat(bold(z))$
-The shield is invariant under this rotation, so rotating both loops together leaves $Phi$ unchanged. It no longer applies to the RX loop alone, as it did in @sec:gen-invariance.
+The shield is invariant under this rotation, so rotating $hat(bold(n))_"TX"$, $hat(bold(n))_"RX"$ and $bold(c)$ together leaves $Phi$ unchanged. It no longer applies to the RX loop alone, as it did in @sec:gen-invariance. The frame is nevertheless kept fixed to the shield, as in NEC-2, and this rotation is not used to eliminate a parameter. It serves as a check on the implementation instead.
 
 Two further symmetries do not remove a parameter, but restrict their range.
 
@@ -259,46 +283,51 @@ Two further symmetries do not remove a parameter, but restrict their range.
 Reversing the sense of traversal of a loop changes the sign of its normal. Since $I_1$ is odd, $Phi$ changes sign and $|Phi|$ is unchanged.
 
 ==== Reflection in the $x z$-plane
-When $hat(bold(n))_"TX"$ lies in the $x z$-plane, the substitution $xi -> -xi$ in @eq:tx-flux leaves $bold(s) dot hat(bold(n))_"TX"$ unchanged and changes the sign of the $y$-components of $hat(bold(n))_"RX"$ and $bold(c)$. Hence $Phi(y_0, psi) = Phi(-y_0, -psi)$.
+The substitution $xi -> -xi$ in @eq:tx-flux changes the sign of the $y$-components of $hat(bold(n))_"TX"$, $hat(bold(n))_"RX"$ and $bold(c)$ at once. With $n_(y,"TX") = -sin zeta$ and $n_(y,"RX") = -sin psi$ from @sec:tx-orientation, this gives $Phi(zeta, y_0, psi) = Phi(-zeta, -y_0, -psi)$.
 
 The position of the TX loop and the orientation of the shield add no parameters either. Since the shield is invariant under translations parallel to it, a TX loop with its centre in $bold(d) = (x_d, y_d, 0)$ and an RX loop in $bold(c)$ give the same flux as a TX loop in $O$ and an RX loop in $bold(c) - bold(d)$; a displacement along $hat(bold(z))$ changes the distance $b$ to the shield, and is accounted for by $b$. In the same way the flux does not change under a rigid motion of the complete configuration, so a TX loop parallel to the $x y$-plane combined with a shield rotated over $bold(Q)_s$ about $O$ is equivalent to a shield parallel to the $x y$-plane combined with a TX loop with $bold(Q)_"TX" = bold(Q)_s^T$ and an RX loop with $bold(c) -> bold(Q)_s^T bold(c)$ and $bold(Q) -> bold(Q)_s^T bold(Q)$.
 
-The flux is thus a function of six parameters: the two angles that fix $hat(bold(n))_"TX"$, the centre $(x_0, y_0, z_0)$ of the RX loop and the two angles that fix $hat(bold(n))_"RX"$. Using the rotation about $hat(bold(z))$, $hat(bold(n))_"TX"$ may be placed in the $x z$-plane, and using the reflection, $y_0 >= 0$. For $hat(bold(n))_"TX" = hat(bold(z))$ the TX loop is axisymmetric again, the rotation about $hat(bold(z))$ acts on the RX loop alone, and the four parameters of @sec:gen-invariance are recovered.
+The flux is thus a function of seven parameters $(gamma, zeta, bold(c), psi, theta)$: the two angles that fix $hat(bold(n))_"TX"$, the centre $bold(c) = (x_0, y_0, z_0)$ of the RX loop and the two angles that fix $hat(bold(n))_"RX"$. One combination of them is redundant, since rotating $hat(bold(n))_"TX"$, $hat(bold(n))_"RX"$ and $bold(c)$ together about $hat(bold(z))$ does not change $Phi$. For $hat(bold(n))_"TX" = hat(bold(z))$ the TX loop is axisymmetric again, the rotation about $hat(bold(z))$ acts on the RX loop alone, and the four parameters of @sec:gen-invariance are recovered.
 
 == Orientation of the TX loop <sec:tx-orientation>
-With $hat(bold(n))_"TX"$ in the $x z$-plane, the TX loop is oriented by a single rotation over $gamma$ about the $y$-axis, $bold(Q)_"TX" = bold(R)_y (gamma)$ with $bold(R)_y$ from @eq:gen-q-euler. Its columns are the axes of the TX loop,
+The TX loop is oriented in the same way as the RX loop in @sec:gen-orientation: first over $zeta$ about the $x$-axis, then over $gamma$ about the $y$-axis, with $bold(R)_x$ and $bold(R)_y$ from @eq:gen-rot. This is @eq:gen-q-euler with $psi -> zeta$ and $theta -> gamma$, and its columns are the axes of the TX loop,
 
 $
+  bold(Q)_"TX" = bold(R)_y (gamma) bold(R)_x (zeta) = mat(
+    cos gamma, sin gamma sin zeta, sin gamma cos zeta;
+    0, cos zeta, -sin zeta;
+    -sin gamma, cos gamma sin zeta, cos gamma cos zeta
+  ), \
   hat(bold(u))_"TX" = vec(cos gamma, 0, -sin gamma), quad
-  hat(bold(v))_"TX" = vec(0, 1, 0), quad
-  hat(bold(n))_"TX" = vec(sin gamma, 0, cos gamma).
-$
+  hat(bold(v))_"TX" = vec(sin gamma sin zeta, cos zeta, cos gamma sin zeta), quad
+  hat(bold(n))_"TX" = vec(sin gamma cos zeta, -sin zeta, cos gamma cos zeta).
+$ <eq:tx-q-euler>
 
-A rotation over $pi$ about $hat(bold(z))$ maps $gamma$ to $-gamma$, and a reversal of the normal maps it to $gamma + pi$, so that $0 <= gamma <= pi \/ 2$ may be assumed. With $hat(bold(n))_"RX"$ from @eq:gen-n-euler and $bold(c) = (x_0, y_0, z_0)$, the three projections in @eq:tx-flux are
+Every normal with $n_z >= 0$ is reached with $gamma, zeta in [-pi \/ 2, pi \/ 2]$, and a reversed normal only changes the sign of $Phi$, so this range suffices for $|Phi|$. By the reflection of @sec:tx-invariance, $zeta >= 0$ may be assumed as well. With $hat(bold(n))_"RX"$ from @eq:gen-n-euler and $bold(c) = (x_0, y_0, z_0)$, the three projections in @eq:tx-flux are
 
 $
-  bold(s) dot hat(bold(n))_"TX" & = sin gamma cos xi + j cos gamma, \
+  bold(s) dot hat(bold(n))_"TX" & = sin gamma cos zeta cos xi - sin zeta sin xi + j cos gamma cos zeta, \
   bold(s) dot hat(bold(n))_"RX" & = sin theta cos psi cos xi - sin psi sin xi + j cos theta cos psi, \
   bold(s) dot bold(c) & = x_0 cos xi + y_0 sin xi + j z_0,
 $ <eq:tx-proj>
 
-and substituting them in @eq:tx-flux gives the kernel in terms of the three angles,
+The two loops enter in exactly the same form. Substituting the projections in @eq:tx-flux gives the kernel in terms of the four angles,
 
 $
-  G(lambda) = & e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a (sin gamma cos xi + j cos gamma)) \
+  G(lambda) = & e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a (sin gamma cos zeta cos xi - sin zeta sin xi + j cos gamma cos zeta)) \
   & I_1 (lambda R (sin theta cos psi cos xi - sin psi sin xi + j cos theta cos psi)) thin e^(j lambda (x_0 cos xi + y_0 sin xi)) d xi.
 $ <eq:tx-flux-euler>
 
-For $gamma = 0$ the first factor is $I_1 (j lambda a) = j J_1 (lambda a)$, independent of $xi$, and @eq:tx-flux-euler is the kernel of a TX loop parallel to the shield.
+For $gamma = zeta = 0$ the first factor is $I_1 (j lambda a) = j J_1 (lambda a)$, independent of $xi$, and @eq:tx-flux-euler is the kernel of a TX loop parallel to the shield.
 
 == Range of validity <sec:tx-validity>
-Assumptions 3 and 5 constrain the pose of both loops. By the argument of @sec:gen-validity, the highest point of the TX loop lies at $z = a sqrt(1 - n_(z,"TX")^2) = a sin gamma$. Likewise, the lowest point of the RX loop lies at $z_0 - R sqrt(1 - n_(z,"RX")^2)$, with $n_(z,"RX") = cos psi cos theta$. Both assumptions hold if and only if
+Assumptions 3 and 5 constrain the pose of both loops. By the argument of @sec:gen-validity, the highest point of the TX loop lies at $z = a sqrt(1 - n_(z,"TX")^2)$, with $n_(z,"TX") = cos gamma cos zeta$. Likewise, the lowest point of the RX loop lies at $z_0 - R sqrt(1 - n_(z,"RX")^2)$, with $n_(z,"RX") = cos psi cos theta$. Both assumptions hold if and only if
 
-$ a sin gamma < b quad "and" quad z_0 - R sqrt(1 - n_(z,"RX")^2) > c. $ <eq:tx-validity>
+$ a sqrt(1 - n_(z,"TX")^2) < b quad "and" quad z_0 - R sqrt(1 - n_(z,"RX")^2) > c. $ <eq:tx-validity>
 
-These conditions also guarantee the convergence of @eq:tx-flux. From $I_1 (x) = 1 / pi integral_0^pi e^(x cos u) cos u thin d u$ it follows that $|I_1 (x)| <= e^(|"Re" x|)$. By @eq:tx-proj, $|"Re"(lambda a thin bold(s) dot hat(bold(n))_"TX")| <= lambda a sin gamma$ and $|"Re"(lambda R thin bold(s) dot hat(bold(n))_"RX")| <= lambda R sqrt(1 - n_(z,"RX")^2)$, while $|e^(j lambda thin bold(s) dot bold(c))| = e^(-lambda z_0)$. The integrand of $G$ is therefore bounded by
+These conditions also guarantee the convergence of @eq:tx-flux. From $I_1 (x) = 1 / pi integral_0^pi e^(x cos u) cos u thin d u$ it follows that $|I_1 (x)| <= e^(|"Re" x|)$. By @eq:tx-proj, $|"Re"(lambda a thin bold(s) dot hat(bold(n))_"TX")| <= lambda a sqrt(1 - n_(z,"TX")^2)$ and $|"Re"(lambda R thin bold(s) dot hat(bold(n))_"RX")| <= lambda R sqrt(1 - n_(z,"RX")^2)$, while $|e^(j lambda thin bold(s) dot bold(c))| = e^(-lambda z_0)$. The integrand of $G$ is therefore bounded by
 
-$ e^(-lambda (z_0 - R sqrt(1 - n_(z,"RX")^2) - a sin gamma)), $
+$ e^(-lambda (z_0 - R sqrt(1 - n_(z,"RX")^2) - a sqrt(1 - n_(z,"TX")^2))), $
 
 which decays exponentially by @eq:tx-validity, since $c > b$. $T(lambda)$ is bounded, so @eq:tx-flux converges absolutely. The same condition, every point of the RX loop above every point of the TX loop, is the one under which @eq:tx-weyl was applied.
 
@@ -306,16 +335,16 @@ which decays exponentially by @eq:tx-validity, since $c > b$. $T(lambda)$ is bou
 The SE is defined as in @eq:gen-se, now with both fluxes from @eq:tx-flux. By the separation of shield and geometry the open and shielded fluxes share the same kernel $G$, and
 
 $
-  "SE"(gamma, bold(c), psi, theta) = 20 log_10 lr(|(integral_0^infinity G(lambda) d lambda) / (integral_0^infinity T(lambda) G(lambda) d lambda)|).
+  "SE"(gamma, zeta, bold(c), psi, theta) = 20 log_10 lr(|(integral_0^infinity G(lambda) d lambda) / (integral_0^infinity T(lambda) G(lambda) d lambda)|).
 $ <eq:tx-se>
 
-Unlike @eq:gen-se, the SE is now a function of the six parameters of @sec:tx-invariance.
+Unlike @eq:gen-se, the SE is now a function of the seven parameters of @sec:tx-invariance, of which one combination is redundant.
 
-The remark of @sec:generalisation on poses where $Phi^"open"$ vanishes applies with more force, since the tilted TX loop adds poses of this kind. For $gamma = pi \/ 2$, a parallel RX loop on the axis, $hat(bold(n))_"RX" = hat(bold(z))$ and $bold(c) = z_0 hat(bold(z))$, the kernel is
+The remark of @sec:generalisation on poses where $Phi^"open"$ vanishes applies with more force, since the tilted TX loop adds poses of this kind. For a TX loop perpendicular to the shield, $n_(z,"TX") = cos gamma cos zeta = 0$, the projection $bold(s) dot hat(bold(n))_"TX" = n_(x,"TX") cos xi + n_(y,"TX") sin xi$ is real and changes sign under $xi -> xi + pi$. For a parallel RX loop on the axis, $hat(bold(n))_"RX" = hat(bold(z))$ and $bold(c) = z_0 hat(bold(z))$, the kernel is then
 
-$ G(lambda) = I_1 (j lambda R) e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a cos xi) d xi = 0, $
+$ G(lambda) = I_1 (j lambda R) e^(-lambda z_0) integral_0^(2 pi) I_1 (lambda a (n_(x,"TX") cos xi + n_(y,"TX") sin xi)) d xi = 0, $
 
-since $I_1$ is odd and $cos(xi + pi) = -cos xi$. Both fluxes vanish identically for every shield, and the SE is not defined. Such poses are reported separately, as in @sec:generalisation.
+since $I_1$ is odd. The case $gamma = pi \/ 2$ is one example. Both fluxes vanish identically for every shield, and the SE is not defined. Such poses are reported separately, as in @sec:generalisation.
 
 // == Numerical evaluation
 // For the numerical evaluation of $G$ the trapezoidal rule in $xi$ is well suited: the integrand is a smooth, $2 pi$-periodic function, for which the rule converges exponentially. At large $lambda$ the factors $I_1$ grow exponentially while $e^(j lambda thin bold(s) dot bold(c))$ decays, so the exponentially scaled function $e^(-|"Re" x|) I_1 (x)$ is evaluated and the exponents are combined before multiplication.

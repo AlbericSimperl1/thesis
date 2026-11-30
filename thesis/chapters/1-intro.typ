@@ -59,7 +59,7 @@ The same mismatch is nearly absent for a low-impedance magnetic source, and refl
 == Magnetic shielding mechanisms <sec:mechanisms>
 Two mechanisms are available to shield a low-impedance magnetic field: eddy currents in a conductive shield and flux shunting through a permeable one @celozziBOEK @koraqi2026.
 
-=== Eddy-current shields
+=== Eddy-current shields <sec:eddy>
 Electrically conductive shields, also called eddy-current shields, rely on currents induced by the incident time-varying magnetic field. This follows directly from Faraday's law,
 
 $ nabla times bold(E) = - frac(partial bold(B), partial t), $ <eq:faraday>
