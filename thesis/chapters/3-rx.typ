@@ -145,12 +145,31 @@ $ <eq:gen-flux>
 
 The bracket has two parts. The term $R n_z$ comes from the tilt: only the projection of the loop onto the shield plane counts. The terms in $x_0$ and $y_0$ come from the offset of the loop to the axis of the source.
 
+==== Comparison with the loop integral of Hansen and Moser <sec:gen-jacobian>
+For a coaxial, parallel loop, @eq:gen-flux reduces to $Phi = 2 pi R A_phi (R, z_0)$ (@sec:gen-special). The same result follows from the surface integral of @eq:gen-stokes. On the flat disc $d bold(S) = rho thin d rho thin d phi thin hat(bold(z))$, so
+$
+  Phi = integral_0^(2 pi) integral_0^R B_z (rho, z_0) thin rho thin d rho thin d phi = 2 pi integral_0^R B_z (rho, z_0) thin rho thin d rho.
+$
+With $B_z = (1 \/ rho) thin partial (rho A_phi) \/ partial rho$ and $d(x J_1 (x)) \/ d x = x J_0 (x)$, @eq:moser-a gives $B_z = (mu_0 a i) / 2 integral_0^infinity lambda^2 / tau_0 J_1 (lambda a) J_0 (lambda rho) e^(-tau_0 z) d lambda$, and the radial integral
+$
+  integral_0^R J_0 (lambda rho) thin rho thin d rho = R / lambda J_1 (lambda R)
+$
+returns exactly $2 pi R A_phi (R, z_0)$. The factor $J_0 (rho \/ y)$ in @eq:hansen-se is this $B_z$, and with $y = 1 \/ lambda$ also its factor $1 \/ (y^3 zeta_0)$ agrees, since $lambda^2 \/ tau_0 thin d lambda = d y \/ (y^3 zeta_0)$. What @eq:hansen-se lacks is the Jacobian $rho$ in the integral over the disc. Without it, the expression is not a flux:
+
+- its dimension is $"T" dot "m"$ instead of $"Wb" = "T" dot "m"^2$;
+- a uniform field $B_0$ gives $B_0 a$ instead of $pi a^2 B_0$;
+- the missing $rho$ does not cancel in the ratio of @eq:hansen-se, unlike the missing $2 pi$, because it is a weight inside the integral and not a constant factor. Every ring of the disc gets the same weight regardless of its area, so the field near the axis is overweighted and the field near the edge underweighted.
+
+The two expressions only give the same SE when the open and shielded $B_z$ have the same radial profile over the loop, which is approximately the case for spacings large compared to the loop radius. For spacings comparable to or smaller than the loop radius, precisely the regime in which @moser2 reports that the bathtub of @sec:literature disappears, they differ. From @moser2 alone it cannot be determined whether the omission is only a misprint or also entered their computations.
+
+The model of this thesis does not have this problem. Stokes' theorem replaces the surface integral by a line integral along the loop, whose line element $R thin d alpha$ is part of the parametrisation @eq:gen-loop, so there is no area element left to omit. That @eq:gen-flux is a flux is confirmed by the uniform-field check of @sec:gen-special, which gives exactly $pi R^2 B_0 n_z$.
+
 == Checks <sec:gen-special>
 ==== Uniform field
 For $bold(B) = B_0 hat(bold(z))$ one has $A_phi = B_0 rho \/ 2$, so $A_phi \/ rho = B_0 \/ 2$ is constant. The offset terms are then pure sines and cosines and integrate to zero, and @eq:gen-flux gives $Phi = pi R^2 B_0 n_z$, the flux of a uniform field through a tilted disc.
 
 ==== Coaxial, parallel loops
-For $bold(c) = z_0 hat(bold(z))$ and $bold(Q) = bold(I)$, one has $x_0 = y_0 = 0$, $n_z = 1$ and $rho(alpha) = R$. @eq:gen-flux becomes $Phi = 2 pi R A_phi (R, z_0)$, the loop-to-loop coupling of @moser2.
+For $bold(c) = z_0 hat(bold(z))$ and $bold(Q) = bold(I)$, one has $x_0 = y_0 = 0$, $n_z = 1$ and $rho(alpha) = R$. @eq:gen-flux becomes $Phi = 2 pi R A_phi (R, z_0)$, the loop-to-loop coupling that @moser2 sets out to compute, with the Jacobian of @sec:gen-jacobian included.
 
 ==== Parallel, laterally displaced loops
 For $bold(Q) = bold(I)$, so that $hat(bold(u)) = hat(bold(x))$, $hat(bold(v)) = hat(bold(y))$ and $n_z = 1$, the offset terms become $x_0 cos alpha + y_0 sin alpha$ and @eq:gen-flux reduces to @eq:gen-flux-xy.

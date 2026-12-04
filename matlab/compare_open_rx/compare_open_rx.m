@@ -7,7 +7,13 @@
 %   nec2++ -i rxtx.nec -o rxtx.out
 %   nec2++ -i tx.nec   -o tx.out
 % Dan vanuit deze map:  matlab -licmode onlinelicensing -batch "compare_open_rx"
-clear; clc; close all;
+% Andere hoek (decks rxtx40.nec en tx40.nec, zeta = -40 -> psi = +40):
+%   matlab -licmode onlinelicensing -batch "zeta_deg = -40; nec_files = {'rxtx40.out', 'tx40.out'}; geo_png = 'nec-geometry-rxtx40-dotted.png'; out_png = 'nec-matlab-open-rx-40.png'; compare_open_rx"
+clearvars -except zeta_deg nec_files geo_png out_png; clc; close all;
+if ~exist('zeta_deg', 'var')
+    zeta_deg = 15; nec_files = {'rxtx.out', 'tx.out'};    % TX tilt om x in NEC; model: RX tilt psi = -zeta
+    geo_png = 'nec-geometry-rxtx-dotted.png'; out_png = 'nec-matlab-open-rx.png';   % RX-lus als stippellijn
+end
 
 %% ---------------- Parameters (moeten overeenkomen met de NEC-kaarten) ----------------
 mu0      = 4*pi*1e-7;
@@ -17,11 +23,7 @@ z_nh     = 0.29;           % NH-vlak 1 cm onder de RX-lus: snijdt de RX-draad ni
 nTX      = 250;
 d        = 0.30;
 c        = [0; 0; d];      % RX centrum = pivot
-zeta_deg = 15;             % TX tilt om x in NEC; model: RX tilt psi = -zeta
-nec_files = {'rxtx.out', 'tx.out'};
 col_titles = {'RX loop as conductor', 'RX loop omitted'};
-geo_png   = 'nec-geometry-rxtx-dotted.png';   % RX-lus als stippellijn
-out_png   = 'nec-matlab-open-rx.png';
 
 %% ---------------- NEC inlezen ----------------
 H_nec = cell(1, 2);

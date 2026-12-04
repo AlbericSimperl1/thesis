@@ -1,6 +1,9 @@
 % Open geval: NEC vs MATLAB Biot-Savart (open_angles) op exact dezelfde punten.
 % Run vanuit deze map:  matlab -licmode onlinelicensing -batch "compare_open"
-clear; clc; close all;
+% Andere hoek (deck tx40.nec, zeta = -40 -> psi = +40):
+%   matlab -licmode onlinelicensing -batch "phi_deg = -40; nec_file = 'tx40.out'; out_png = 'nec-matlab-open-40.png'; compare_open"
+clearvars -except phi_deg nec_file out_png; clc; close all;
+if ~exist('phi_deg', 'var'), phi_deg = 15; nec_file = 'tx.out'; out_png = 'nec-matlab-open.png'; end
 
 %% ---------------- Parameters (moeten overeenkomen met het NEC-model) ----------------
 mu0      = 4*pi*1e-7;
@@ -8,11 +11,8 @@ I_tx     = 1.0;            % MATLAB stroom [A]; NEC wordt op |I| genormaliseerd
 rTX      = 0.15;
 nTX      = 250;
 c        = [0; 0; 0.30];   % RX centrum = pivot
-phi_deg  = 15;             % RX tilt om x (open_angles conventie)
 theta_deg = 0;             % RX tilt om y
-nec_file  = 'tx.out';   % RX-lus weggelaten (kolom rechts van compare_open_rx.m), NH op z = 0.29 m
 nec_label = 'NEC-2, 10 MHz';                                 % frequentie van nec_file
-out_png   = 'nec-matlab-open.png';
 
 %% ---------------- NEC inlezen ----------------
 [x, y, z, H_nec, I_mag] = parse_and_normalize_nec(nec_file);
@@ -68,8 +68,8 @@ clim_H = [min([H_nec(:); H_mat(:)]), max([H_nec(:); H_mat(:)])];
 s = 3.6; b = 1.1;                                  % asgrootte en onderrand [cm]
 pos = {[1.3 b s s], [5.2 b s s], [10.6 b s s]};    % (a), (b), (c)
 cbpos = {[9.0 b 0.25 s], [14.4 b 0.25 s]};         % kleurbalken naast (b) en (c)
-data   = {H_nec, H_mat, dH};
-titles = {'(a) NEC-2', '(b) Biot-Savart', '(c) (b) - (a)'};
+data   = {H_mat, H_nec, dH};
+titles = {'(a) MATLAB', '(b) NEC-2', '(c) (a) - (b)'};
 ax = gobjects(1, 3);
 for i = 1:3
     ax(i) = axes(fig, 'Units', 'centimeters');

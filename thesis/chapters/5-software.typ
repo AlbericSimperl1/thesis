@@ -65,8 +65,24 @@ With a shield this swap is no longer allowed, since the shield fixes a direction
 
 Evidently, direct rotation and displacement of the TX loop can be implemented directly in the geometry. Since the generalisation of @sec:tx-rotation already describes the pose of the TX loop, all degrees of freedom can be set without the swap above, as long as the displacement is $-bold(c)$. The angles can then be used as is. NEC-2 applies the rotations of a `GM` card in the order $x$, $y$, $z$, so with ROX $= zeta$, ROY $= gamma$ and ROZ $= 0$ the card performs exactly $bold(Q)_"TX" = bold(R)_y (gamma) bold(R)_x (zeta)$ of @eq:tx-q-euler.
 
+
+==== Why $T = 1$ suffices to verify the geometry
+The flux of @eq:tx-flux, $Phi = -(mu_0 a R i)/2 integral_0^infinity T(lambda) G(lambda) d lambda$, separates the problem into two independent factors. The shield enters only through $T(lambda)$, which depends on $lambda$, $sigma$, $mu_r$ and $t$ alone. It is independent of the direction of $bold(lambda)$, and thus of the positions and orientations of both loops. The pose of both loops enters only through $G(lambda)$, which does not know whether a shield is present. Without a shield $T = 1$ and the same $G$ is integrated with unit weight, so the unshielded flux is exactly the free-space coupling of the two loops in that pose.
+
+NEC therefore tests the part of the model that is new, every pose-dependent step from @sec:generalisation and @sec:tx-rotation (the rotations, displacements and the spectrum of the tilted TX loop), in the one case where it is a valid reference. The shield is no longer needed in the reference. What is left to check is $T(lambda)$, which is Moser's coefficient @eq:gen-a3 and is already established for the coaxial case. Since it does not depend on the pose, an error-free $G$ together with this $T$ gives the correct shielded flux for every pose. The combination of both is checked by the full-wave simulation in @sec:ver-empro. The NEC verification of the unshielded cases is thus not a restricted test: it covers all geometric degrees of freedom of the model.
+
+
+
+
 ==== Reading the output
-A MATLAB script reads two important blocks from the output file. Firstly, the feed current of the TX loop under `ANTENNA INPUT PARAMETERS`. All fields are divided by said current to normalise them to 1 A. Secondly, the near-field table under `NEAR MAGNETIC FIELDS`, with the magnitude and phase of $H_x$, $H_y$ and $H_z$ per grid point. Using these values $|bold(H)|$ is computed. Every point is mapped to the frame of the model as above and compared in @sec:ver-rx-open.
+A MATLAB script reads two important blocks from the output file. Firstly, the feed current of the TX loop under `ANTENNA INPUT PARAMETERS`. All fields are divided by said current to normalise them to 1 A. Secondly, the near-field table under `NEAR MAGNETIC FIELDS`, with the magnitude and phase of $H_x$, $H_y$ and $H_z$ per grid point. Using these values $|bold(H)|$ is computed. Every point is mapped to the frame of the model and compared as described below.
+
+==== Comparison of the model with NEC-2
+Both solvers are evaluated in the same points. NEC-2 computes the field on the `NH` grid of the RX plane. For every grid point, MATLAB computes the field of the TX loop with the Biot--Savart law, discretised in 250 elements, in the corresponding point of the model frame. Both fields are expressed per ampere of TX current and compared by their magnitude $|bold(H)|$. The deviation is evaluated per grid point as
+$ Delta H = H_"model" - H_"NEC", quad epsilon = (|Delta H|) / H_"NEC". $
+The maximum and mean of $epsilon$ over the grid are reported, together with the range of $Delta H$ to show where the deviation is located. This procedure is used unchanged for every geometric transformation in the remainder of this chapter, only the pose differs.
+
+The model is a quasi-static one without RX conductor, so the deviation that remains consists of the effects of @sec:ver-deviations. A transformation is considered verified when the deviation is at the level of these effects and shows no structure that follows from the pose.
 
 === EMPro <sec:ver-empro>
 // TODO
@@ -87,16 +103,24 @@ Lastly, all conductors are represented by a finite number of segments or mesh el
 //   - na correctie: 0.13 %
 
 == Verification of lateral displacement <sec:ver-lat>
-The first test isolates the lateral offset terms of @eq:gen-flux. Both loops are parallel, $bold(Q)_"RX" = bold(I)$, and the RX centre lies at $bold(c) = (x_0, 0, d)$ with $x_0 = 0.10$ m and $d = 0.30$ m. In NEC-2 the RX loop stays at $(0, 0, d)$ and the TX loop is displaced to $(-x_0, 0, 0)$, so that the `NH` grid remains centred on the RX loop. A point $bold(p)'$ of this grid corresponds to $bold(p) = bold(p)' + x_0 hat(bold(x))$ in the frame of the model. The decks are otherwise those of @lst:ver-nec-deck with $zeta = 0$.
 
+=== Unshielded case
+The first test isolates the lateral offset terms of @eq:gen-flux. Both loops are parallel, $zeta = gamma = psi = theta = 0 $, with the RX loop centered at $bold(c) = (x_0, 0, d)$ with $x_0 = 0.10$ m and $d = 0.30$ m. In NEC-2 the RX loop stays at $(0, 0, d)$ and the TX loop is displaced to $(-x_0, 0, 0)$. This way the `NH` grid remains centred on the RX loop. Each NEC point $bold(p)'$ then corresponds to the model point $bold(p) = bold(p)' + (x_0, 0, 0)$.
 
 #figure(
-  image("../images/nec-matlab-open-lat.png", width: 75%),
-  caption: [Verification of the laterally displaced model against NEC, left: RX loop as a conductor, right: RX loop dashed as the integration path.],
+  image("../images/nec-matlab-open-lat-geo.png", width: 60%),
+  caption: [NEC-2 geometry of the lateral displacement, (a) RX loop as a conductor, (b) RX loop omitted (dashed, only the integration path).],
+) <fig:ver-lat-geo>
+
+#figure(
+  image("../images/nec-matlab-open-lat-fields.png", width: 70%),
+  caption: [Total field in the RX plane for the lateral displacement, left: RX loop as a conductor, right: RX loop omitted. (c, d) model, (e, f) NEC-2, (g, h) difference model $-$ NEC-2.],
 ) <fig:ver-lat>
 
 
-The configuration is solved twice, once with the RX loop as a conductor and once with the RX loop omitted. With the RX loop present, the current induced in it significantly lowers the field near the loop, with the maximum deviation reaching 73 %. This is the effect excluded by assumption 2 of @sec:gen-geometry, and it is far larger than any error the verification has to detect. All further NEC results are therefore computed without the RX loop, which then only serves as integration path. In that case the model and NEC agree within 0.26 %, with a mean deviation of 0.13 %, see @tab:ver-lat.
+The configuration is solved twice, once with the RX loop as a conductor and once where the RX loop is omitted. When the RX loop is present, the induced current in the loop significantly lowers and amplifies the field-stregth within the loop and just outside of it respectively, with the maximum deviation reaching 73 %. This is the effect excluded by assumption 2 of @sec:gen-geometry, and it is far larger than any error the verification has to detect. This is why all further NEC results are computed without the RX loop present.
+
+In that case the model and NEC agree within 0.26 %, with a mean deviation of 0.13 %.
 
 #figure(
   table(
@@ -111,36 +135,61 @@ The configuration is solved twice, once with the RX loop as a conductor and once
   caption: [Deviation between the model and NEC-2 for the lateral displacement with the RX loop omitted, over the $200 times 200$ grid of @fig:ver-lat.],
 ) <tab:ver-lat>
 
-// #figure(
-//   image("../images/nec-matlab-open-lat.png", width: 75%),
-//   caption: [Lateral displacement $x_0 = 0.10$ m, $d = 0.30$ m. Left: RX loop as a conductor in NEC-2, right: RX loop omitted, the dashed loop is only the integration path. (a, b) NEC-2 geometry, (c, d) quasi-static Biot--Savart, (e, f) NEC-2 at 10 MHz, (g, h) difference. Total magnetic field in the plane $z = d - 1$ cm per ampere TX current.],
-// ) <fig:ver-lat>
 
+=== Shielded case
+// TODO:
+// - EMPro: laat afstand displacement stijgen van 0 tot 2R
+// - matlab dat het zelfde doet
+i
 == Verification of the RX rotation <sec:ver-rx>
 
 === Unshielded case <sec:ver-rx-open>
-// TODO
-// - waarom unshielded: schild zit enkel in T; T = 1 test de transformaties zuiver
-// - geometrie: een hoek (zeta = 15 deg, RX: psi = -15 deg), 10 MHz, grid 201x201 op z = 0.30 m, r_RX = 0.5 mm
-// - aannames
-// - beperkingen: r_RX -> 0, anders impact geinduceerde stroom in RX
-// - resultaat: max 0.31 %, gemiddeld 0.17 %
-// - waarom verschil: zie @sec:ver-deviations
-// - open geval: gekantelde TX in NEC = gekantelde RX in MATLAB
-
-// #figure(
-//   image("../images/nec-matlab-open.png", width: 100%),
-//   caption: [Total magnetic field in the RX plane (RX frame, $psi = -15 degree$) per ampere TX current: (a) NEC-2 at 10 MHz, (b) quasi-static Biot--Savart, (c) difference (b) $-$ (a).],
-// ) <fig:ver-rx-open>
+This test isolates the rotation of the RX loop of @sec:generalisation. The RX loop is tilted about its centre $bold(c) = (0, 0, d)$, with $d = 0.30$ m, by $psi = -15 degree$, which NEC-2 reproduces with $zeta = 15 degree$. The comparison follows @sec:ver-nec, with the RX loop omitted as in @sec:ver-lat. @fig:ver-rx-open shows the geometry and the result.
 
 #figure(
   image("../images/nec-matlab-open-rx.png", width: 100%),
-  caption: [Effect of the RX conductor.],
-) <fig:ver-rx-conductor>
+  caption: [Total magnetic field in the RX plane (RX frame, $psi = -15 degree$) per ampere TX current: (a) NEC-2 geometry, (b) model (Biot--Savart), (c) NEC-2 at 10 MHz, (d) model $-$ NEC-2.],
+) <fig:ver-rx-open>
+
+The model and NEC-2 agree within 0.31 %, with a mean deviation of 0.17 %. This is of the same order as for the parallel loops of @sec:ver-lat and is explained by the discretisation and the finite wavelength discussed in @sec:ver-deviations. The rotation therefore adds no error of its own. An incorrectly applied rotation, for example a sign error in $psi$ or a rotation about the wrong point, would mirror or shift the field pattern in the RX plane and change the field by far more than 0.31 %.
+
+This agreement could still be a consequence of the small tilt, since a wrong rotation then hardly changes the field. The test is therefore repeated for $psi = -40 degree$ ($zeta = 40 degree$ in NEC-2), shown in @fig:ver-rx-open-40. The model and NEC-2 then agree within 0.47 %, with a mean deviation of 0.23 %. The deviation is slightly larger, which is expected because the grid then lies partly closer to the TX loop, where the field gradient and thus the effect of the discretisation is larger. It remains of the same order, so the rotation of the RX loop is implemented correctly over a large range of angles.
+
+#figure(
+  image("../images/nec-matlab-open-40.png", width: 100%),
+  caption: [Total magnetic field in the RX plane (RX frame, $psi = 40 degree$) per ampere TX current: (a) NEC-2 at 10 MHz, (b) model (Biot--Savart), (c) model $-$ NEC-2.],
+) <fig:ver-rx-open-40>
 
 === Shielded case <sec:ver-rx-shielded>
 // TODO: nog doen in EMPro
 // - geometrie: 4 afstanden, hoek sweepen
 // - resultaat: aanpassing voor Moser 2
 // - SE: open flux uit EMPro of uit analytisch model?
+
+== Verification of the TX loop rotation
+=== Unshielded case
+Without a shield this case needs no separate verification. Free space is invariant under rigid motion, so the flux depends only on the relative position and orientation of both loops. Rotating the complete configuration about $O$ until the TX loop is parallel to the $x y$-plane again leaves this relative pose, and thus the flux, unchanged. Only the RX loop ends up at a different centre and with a different orientation.
+
+// $ Phi(bold(Q)_"TX", bold(c), bold(Q)) = Phi(bold(I), bold(Q)_"TX"^T bold(c), bold(Q)_"TX"^T bold(Q)). $
+
+A rotated TX loop is therefore equivalent to a displaced and rotated RX loop in front of a parallel TX loop. Since this configuration is already verified in @sec:ver-lat and @sec:ver-rx-open, and since @sec:ver-rx-open already simulates a tilted TX loop in NEC-2 no further verification into this transform is needed.
+
+With a shield this argument fails. Rotating the complete configuration also rotates the shield, which is only invariant under rotations about $hat(bold(z))$ and translations parallel to it (@sec:tx-invariance). The shielded case therefore does need its own verification.
+
+=== Shielded case
+// TODO:
+// - empro script
+// - matlab script
+
+== Verification of a fully generalised configuration
+=== Unshielded case
+// TODO:
+// - matlab
+// - nec
+
+=== Shielded case
+// TODO:
+// - matlab
+// - empro
+// -- welke variabelen? hoe testen?
 
